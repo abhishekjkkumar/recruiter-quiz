@@ -392,7 +392,7 @@ const keep=()=>{st.c=res;save()};
 function home(){
  load(3);const back=st&&st.name;$('kick').textContent='Candidate Engagement and Client Management';$('ttl').textContent=back?'Welcome back':'Recruiter quiz';
  const w=back?st.w.length:0,c=back?st.c.length:0;
- $('ctx').textContent=back?`${st.name}, your progress is saved on this device. ${w<WQ.length?`Next is question ${w+1} of ${WQ.length}.`:`Next is call ${c+1} of ${CALLS.length}.`}`:'46 questions, one point each: 40 written, then 6 phone calls. A call earns its point only if all three of your replies are right.';
+ $('ctx').textContent=back?`${st.name}, your progress is saved on this device. ${w<WQ.length?`Next is question ${w+1} of ${WQ.length}.`:`Next is call ${c+1} of ${CALLS.length}.`}`:'40 written questions for 1 mark each, then 6 phone calls for 5 marks each. Every right reply in a call earns marks: 1 right gets 2, 2 right get 3, all 3 right get 5.';
  $('how').hidden=!!back;$('form').hidden=!!back;$('other').hidden=!back;$('play').textContent=back?'Continue':'Start';$('play').onclick=begin;show(0);frame('wide',true)}
 function begin(){
  if(!st){const n=$('name').value.trim(),e=$('emp').value.trim();if(n.length<3||!e){$('need').hidden=false;(n.length<3?$('name'):$('emp')).focus();return}
@@ -418,10 +418,10 @@ async function total(){
    if(!d.ok)throw new Error(d.error||'refused');st.sent={w:d.w.map(Number),c:d.c.map(Number),r:Number(d.replies)};save();
   }catch(e){
    if(dead_(id))return;$('note').textContent=SHEET_URL?'Your result has not been sent yet. Your answers are safe on this device. Check your internet and try again.':'This is a test copy. It is not connected to the Google Sheet, so nothing was sent.';$('retry').hidden=!SHEET_URL;return}}
- if(dead_(id))return;const S=st.sent,rows=[['Part 1: written questions',S.w,20],['Part 2: calls',S.c,3]],sum=[...S.w,...S.c].reduce((a,b)=>a+b,0);
- $('note').textContent=`Thank you, ${st.name}. Your result has been sent. In the calls, ${S.r} of your 18 replies were right.`;$('sum').textContent=`${sum} / 46`;$('retry').hidden=true;
+ if(dead_(id))return;const S=st.sent,rows=[['Part 1: written questions',S.w,20],['Part 2: calls',S.c,15]],sum=[...S.w,...S.c].reduce((a,b)=>a+b,0);
+ $('note').textContent=`Thank you, ${st.name}. Your result has been sent. In the calls, ${S.r} of your 18 replies were right.`;$('sum').textContent=`${sum} / 70`;$('retry').hidden=true;
  $('table').innerHTML=rows.map(([t,v,m])=>`<div class="grp"><h3>${t}<span>${v[0]+v[1]} / ${m*2}</span></h3>${['Candidate Engagement','Client Management'].map((n,i)=>`<div class="ln2"><span>${n}</span><i><u style="width:${v[i]/m*100}%"></u></i><b>${v[i]} / ${m}</b></div>`).join('')}</div>`).join('');
- if(sum>=28)ding()}
+ if(sum>=42)ding()}
 function newPerson(){try{localStorage.removeItem(KEY)}catch(e){}st=null;res=[];$('name').value=$('emp').value='';home()}
 const face=()=>call.style==='fury'?FURY:WORRY,heat=()=>call.style==='fury'?'angry':'tense';
 const pts=k=>res[k]?res[k].filter((m,i)=>m===CALLS[k].qs[i].right).length:0;
@@ -487,7 +487,7 @@ async function finish(){
  else{mood(heat());mgr.loud=fury?1.1:.8;mgr.hand('phone','open');await say(mgr,line,fury?[[0,out],[.35,point],[.75,slam]]:[[0,temple],[.6,out]]);if(dead_(id))return;await beat(500);
   dead();mood('');rec.pose({lx:-80,ly:20,hr:9,hy:12,lean:3,up:.4,ang:-14,eye:.6,smile:-1,gy:.9,gx:0,sweat:1,rx:60,ry:92},60);rec.hand('phone','fist');await cutTo('rec');await beat(1100)}
  if(dead_(id))return;
- $('verdict').textContent=head;$('score').textContent=`${n===3?1:0} / 1`;$('got').textContent=`${n} of 3 replies right.`+(n===3?'':' A call needs all three to earn its point.');
+ $('verdict').textContent=head;$('score').textContent=`${[0,2,3,5][n]} / 5`;$('got').textContent=`${n} of 3 replies right.`;
  $('review').innerHTML=call.qs.map((Q,k)=>{const m=marks[k],ok=m===Q.right;return `<div class="ans${ok?' ok':''}"><b>${k+1}. ${ok?'Right reply':m<0?'No reply in time':'Not the best reply'}</b><p>${call.topic==='Client Management'?'Client':'Candidate'}: ${Q.q}</p>${m>=0?`<p>You: ${Q.o[m][0]}</p>`:''}${ok?'':`<p><b>Better:</b> ${Q.o[Q.right][0]}</p>`}<p>${Q.why}</p></div>`}).join('');
  const lastOne=ci===CALLS.length-1;$('next').textContent=PREVIEW?'Back to all calls':lastOne?'See my result':'Next call';$('next').onclick=()=>PREVIEW?home():lastOne?total():intro(ci+1);
  show(3);$('panel').scrollTop=0}
