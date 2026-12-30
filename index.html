@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recruiter quiz</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overflow:hidden}
+body{margin:0;color-scheme:light;background:#16202c;color:#1d1a26;font:17px/1.45 Mukta,"Segoe UI",sans-serif}
+#film,#fx{position:fixed;inset:0;width:100%;height:100%;display:block}
+#fx{pointer-events:none;opacity:0}#fx.hit{animation:hit .5s ease-out}@keyframes hit{0%{opacity:.95;transform:scale(1.25)}100%{opacity:0;transform:scale(1)}}
+#shade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 45%,#12060899);transition:opacity .6s}
+#rage{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 40%,#e0201899);opacity:0;transition:opacity .5s}
+.angry #rage{opacity:1}
+#cut{position:fixed;inset:0;background:#0d0a12;opacity:0;pointer-events:none;transition:opacity .16s}#cut.on{opacity:1}
+#wallA{fill:var(--w);transition:fill 1.2s}.calm #wallA{fill:var(--wc)}.angry #wallA,.tense #wallA{fill:var(--wa)}.tense #rage{opacity:.4}
+#panel{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:20px 20px max(20px,env(safe-area-inset-bottom));max-height:74%;overflow:auto}
+h1,h2{font-family:"Baloo 2","Trebuchet MS",sans-serif;line-height:1.1;margin:0;outline:0}
+h1{font-size:clamp(32px,4.4vw,48px)}h2{font-size:clamp(22px,2.6vw,30px)}p{margin:0}
+#cap{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(760px,calc(100% - 28px));background:#16121fee;color:#fff;border-radius:16px;padding:12px 20px 14px;font-size:clamp(19px,2.3vw,26px);line-height:1.3;font-weight:600}
+#cap small{display:block;font-size:15px;color:#ffc65c}#cap span{opacity:.32}#cap span.on{opacity:1}
+button{font:600 17px/1.3 Mukta,"Segoe UI",sans-serif;min-height:48px;padding:10px 16px;border-radius:12px;border:2px solid #1d1a26;background:#fff;color:#1d1a26;cursor:pointer;text-align:left}
+button:hover{background:#fff1d6}button:focus-visible{outline:4px solid #f2a532;outline-offset:2px}
+.go{background:#1d1a26;color:#fff;text-align:center;margin-top:16px;padding-inline:26px}.go:hover{background:#443b5c}
+#call{background:#16805a;border-color:#16805a}
+#tools{position:fixed;right:12px;top:12px;display:flex;gap:8px}#tools button{background:#16121f;border-color:#16121f;color:#fff;font-size:15px;min-height:44px}
+#opts{display:grid;gap:8px}#opts button{display:flex;gap:10px}#opts b{flex:none;width:1em}
+#time{height:9px;border-radius:5px;background:#ebe4da;overflow:hidden;margin:8px 0 12px}#time i{display:block;height:100%;background:#1d1a26}#time.low i{background:#d9331f}
+#jump{display:grid;gap:8px;margin-top:14px}.grp{margin-top:14px}h3{font:700 20px/1.2 "Baloo 2","Trebuchet MS",sans-serif;margin:0 0 6px;display:flex;justify-content:space-between}.ln2{display:grid;grid-template-columns:minmax(0,1fr) 30% 3em;gap:12px;align-items:center;padding:7px 0;border-top:1px solid #e6e0ea}.ln2 i{height:10px;border-radius:5px;background:#ebe4da;overflow:hidden}.ln2 u{display:block;height:100%;background:#16805a}.ln2 b{text-align:right}#sum{font:700 clamp(52px,7vw,80px)/1 "Baloo 2","Trebuchet MS",sans-serif;margin:6px 0}#score{font:700 clamp(46px,6vw,72px)/1 "Baloo 2","Trebuchet MS",sans-serif;margin:6px 0}
+.step{font-weight:600;color:#6a6076}.ans{background:#fdeadf;border-radius:12px;padding:12px 14px;margin-top:10px}.ans.ok{background:#e0f3ee}.ans p{margin-top:5px}#s2 h2{font-size:clamp(20px,2.2vw,26px)}
+[hidden]{display:none!important}
+@media(min-width:900px){#panel{left:auto;right:28px;top:50%;bottom:auto;transform:translateY(-50%);width:min(44vw,560px);max-height:88%;border-radius:22px;padding:28px}}
+@media(prefers-reduced-motion:reduce){#fx.hit{animation:none}}
+.ln2{grid-template-columns:minmax(0,1fr) 28% 4.4em}.ln2 b{white-space:nowrap}label{display:block;font-weight:600;margin-top:12px}input{width:100%;font:16px Mukta,"Segoe UI",sans-serif;min-height:46px;padding:8px 12px;border:2px solid #1d1a26;border-radius:10px;margin-top:4px;background:#fff;color:#1d1a26}input:focus-visible{outline:4px solid #f2a532;outline-offset:1px}#need{color:#b3261a;font-weight:600;margin-top:8px}.small{font-size:14px;color:#5b5568;margin-top:10px}.plain{border:0;background:none;text-decoration:underline;padding-inline:8px;margin-top:8px}
+#wo{display:grid;gap:8px}#wo button{display:flex;gap:10px}#wo b{flex:none;width:1em}#wo button[aria-pressed=true]{background:#ffe3a8;box-shadow:inset 0 0 0 1px #1d1a26}.go:disabled{opacity:.4;cursor:default}#s5 h2{font-size:clamp(19px,2vw,25px)}
+.bar{height:9px;border-radius:5px;background:#ebe4da;overflow:hidden;margin:8px 0 12px}.bar i{display:block;height:100%;background:#1d1a26}.bar.low i{background:#d9331f}
+</style></head><body>
+<svg id="film" role="img" aria-label="Animated scene of a hiring manager and a recruiter on a phone call"></svg>
+<svg id="fx" viewBox="-100 -100 200 200" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div id="shade"></div><div id="rage"></div><div id="cut"></div>
+<div id="cap" hidden aria-live="polite"></div>
+<section id="panel">
+ <div id="s0"><p class="step" id="kick"></p><h1 tabindex="-1" id="ttl">Recruiter call quiz</h1><p style="margin-top:10px" id="ctx"></p><p style="margin-top:8px" id="how">You get 60 seconds for a question and 45 for a call reply. Keep up to an hour free, with your sound on.</p>
+ <div id="form"><label for="name">Full name</label><input id="name" autocomplete="name" maxlength="80"><label for="emp">Employee ID or work email</label><input id="emp" autocomplete="off" maxlength="80"><p id="need" hidden role="alert">Please fill in both boxes to start.</p><p class="small">Your name, ID, answers and score are sent to the Recruise quiz team when you finish.</p></div>
+ <button class="go" id="play">Start</button><button class="plain" id="other" hidden>Not you? Start as someone else</button></div>
+ <div id="s1" hidden><h2 tabindex="-1" id="ringer"></h2><button class="go" id="call">Answer the call</button></div>
+ <div id="s2" hidden><p class="step" id="step"></p><h2 tabindex="-1" id="ask"></h2><div id="time"><i></i></div><div id="opts"></div></div>
+ <div id="s3" hidden><h2 tabindex="-1" id="verdict"></h2><p id="score"></p><p id="got"></p><div id="review"></div><button class="go" id="next">Next call</button></div>
+ <div id="s4" hidden><h2 tabindex="-1">Your result</h2><p id="note" role="status"></p><p id="sum"></p><div id="table"></div><button class="go" id="retry" hidden>Send again</button><button class="plain" id="restart">Next person on this device</button></div>
+ <div id="s5" hidden><p class="step" id="wk"></p><h2 tabindex="-1" id="wq"></h2><div class="bar" id="wt"><i></i></div><div id="wo"></div><button class="go" id="wn">Next</button></div>
+ <div id="s6" hidden><h2 tabindex="-1">Part 1 is done</h2><p style="margin-top:8px">Next, six people will call you. You need sound for this part. You can take a break now and open the same link later on this device.</p><button class="go" id="go2">Start Part 2</button></div>
+</section>
+<div id="tools"><button id="skip" hidden>Skip</button></div>
+<script>{
+// Paste the Google Apps Script web app link between the quotes.
+const SHEET_URL='https://script.google.com/macros/s/AKfycbxHfW0f5FwZ-txSAQL6HNAXJfnjDb4TcMSR7WSddLESmn0QvBhBLDN2rglBcb3fMuvH/exec';
+const WQ=[["You are calling a passive candidate for the first time. What is the best way to open the call?",["Ask for current CTC, expected CTC and notice period straight away","Introduce yourself, give the reason and check if they can talk","Read out the full job description so that nothing is missed","Ask for an updated resume first and explain the role later"]],
+["A hiring manager in the US can only interview at 9:30 pm India time. Your candidate in Bengaluru is hesitant. What should you do?",["Tell the candidate that global roles always need late nights","Drop the candidate and look for someone who is more flexible","Confirm the slot anyway and hope that the candidate will join","Ask what the concern is and offer both sides other slots"]],
+["A candidate asks for the client's name, but the client has asked you to keep it confidential for now. What should you say?",["Say it is confidential, and share the role and industry","Share the name but ask them not to tell anyone else","Give the name of a similar company in the same industry","Avoid the question and move on to the salary discussion"]],
+["A candidate in Germany asks why you have their resume and wants it deleted. What should you do?",["Tell them that resumes on job portals are open to everyone","Keep the resume but promise that you will not call again","Acknowledge it and act through your company's data process","Ask them to first attend one interview and then decide"]],
+["A candidate has 60 days' notice but the client needs someone in 30 days. What should you do first?",["Reject the candidate and look only for immediate joiners","Check if early release or a notice buyout is possible","Tell the client that the candidate can join in 30 days","Submit the profile and raise the notice period at offer stage"]],
+["A candidate has four years of experience, but the role needs six. They ask you to show six years on the resume. What should you do?",["Change it, as two years is only a small difference","Ask them to change it on their own and send it again","Submit it unchanged and hope that the client does not notice","Refuse politely and ask the client if four years could work"]],
+["A candidate's resume shows a nine-month gap that they have not mentioned to you. What should you do?",["Submit the profile and let the client find the gap on their own","Ask them to change the dates so that the gap does not show","Ask about it politely and share the reason with the client","Reject the profile, as a gap means the candidate is not serious"]],
+["A candidate was rejected after the final round. How should you close the loop?",["Tell them promptly, with any feedback you can share","Stop contacting them, as the role is now closed for them","Tell them the position was cancelled, to avoid hurting them","Wait for them to call you and then give them the result"]],
+["A candidate has accepted the offer and is serving a 60-day notice period. What is the best approach?",["Call them once, on the day before their joining date","Leave all contact to the client's HR team until they join","Call them several times a day to confirm they are joining","Check in at planned intervals on progress and concerns"]],
+["A candidate in Pune is selected for a role in Dubai but says the family is unsure about moving. What is the best response?",["Tell them to accept now and discuss it with family later","Find out the family's concerns and get answers from the client","Tell the client that the candidate has declined the offer","Say that everyone settles down well after a few months"]],
+["During notice period, a candidate who always answered now misses your calls and replies late. What does this most likely suggest?",["They may drop out, so speak to them openly and soon","Nothing important, as candidates are usually busy at work","They have joined another company, so close their profile","They are unhappy with the client, so cancel the offer"]],
+["A candidate in India asks if a UK client will sponsor a visa. You do not know the answer. What should you say?",["Say yes, as most UK companies sponsor skilled candidates","Say no, so that the candidate does not expect too much","Say you will check with the client and confirm by a set date","Ask them to raise it with the panel in the final interview"]],
+["A good candidate says the salary offered is below expectation. What should you do first?",["Promise that the client will increase it after the interview","Understand their expectation and the reasons behind it","Tell them to accept the salary or lose the opportunity","Close the profile and move on to the next candidate"]],
+["Which message is most likely to get a reply from a passive candidate?",["\"Urgent opening with a top company. Please share your CV today.\"","\"Dear candidate, we have many jobs for you. Call us back soon.\"","\"Please find the attached JD and revert with your details.\"","\"Your SAP rollout work fits a role I am hiring for. Can we talk?\""]],
+["After a video interview, the client says your candidate seemed to be reading answers given by someone else. What should you do first?",["Ask the candidate about it openly and note their explanation","Tell the client that this is not possible with your candidates","Block the candidate at once without speaking to them","Send another candidate and avoid talking about it"]],
+["A candidate receives the offer letter and the fixed pay is lower than you had told them. They call you, very upset. What should you do first?",["Tell them that the total CTC is what matters, not the fixed pay","Ask them to accept the offer now and discuss the pay after joining","Compare the letter with what was agreed and call back the same day","Tell them that the client's HR team decides these things, not you"]],
+["You are about to submit a candidate, and they mention that another agency has already sent their profile to the same client. What should you do?",["Submit them anyway, as the client will choose the better agency","Hold the submission and confirm the role and date with them","Ask them to tell the client that only you represent them","Submit them under a slightly different name or email address"]],
+["The client has rescheduled the interview three times. The candidate has taken leave twice and now wants to withdraw. What is the best response?",["Tell them that rescheduling is normal and they should stay flexible","Accept the withdrawal at once and start looking for a replacement","Ask them to take leave one last time, as the role is a good one","Acknowledge the trouble and ask the client for one confirmed slot that suits them"]],
+["A candidate has missed two scheduled interviews, each time with a different reason. They now ask for a third chance. What should you do?",["Have an open talk about their interest, then give the client the full facts","Schedule it again quickly, before the client loses interest in them","Refuse and block the candidate from all future roles with your company","Schedule it again, but tell the client that the earlier misses were your error"]],
+["A candidate was told verbally that they were selected. Two weeks later the client puts the role on hold, and the candidate has already refused another offer. What should you do?",["Tell them the offer letter is delayed, until the client reopens the role","Send a short email about the hold and wait for them to respond","Call them, explain the true position and help them with other options","Remind them that a verbal selection is never a confirmed offer"]],
+["You receive a new requirement from a client. What should you do before starting the search?",["Send the profiles you already have, to show your speed","Post the job description on every portal without delay","Discuss must-haves, budget, location and process with them","Ask the client to share a few sample resumes and start"]],
+["A client wants a rare skill, 10 years' experience and immediate joining, on a low budget. What is the best response?",["Share market facts and discuss what can be flexible","Accept all the conditions and hope that you find someone","Refuse to work on the role until the budget is increased","Send unsuitable profiles to prove that the role is difficult"]],
+["Two hiring managers at the same client give you opposite feedback on the same candidate. What should you do?",["Follow the feedback of the more senior of the two managers","Reject the candidate, as both of them need to be happy","Pass on only the positive feedback to the candidate","Get both on a short call to agree on what the role needs"]],
+["You realise you will miss the date you promised for sharing profiles. What should you do?",["Say nothing and send the profiles as soon as they are ready","Tell the client before the deadline and give a new date","Send unscreened profiles so that the date is still met","Wait until the deadline passes and then explain the delay"]],
+["A UK client asks every candidate for a two-day unpaid assignment, and good candidates in India are pulling out. What should you do?",["Tell the candidates that they must do it if they want the job","Do parts of the assignment for the candidates to save time","Show the client the drop-outs and suggest a shorter task","Stop telling candidates about the assignment beforehand"]],
+["A US client wants regular updates, but your working hours hardly overlap. What is the best approach?",["Agree a fixed overlap slot and send short written updates","Ask the client to call whenever they happen to be free","Ask your team to stay online through the US working day","Send one detailed update at the end of every month"]],
+["The client's Singapore office and India HR team give you different budgets for the same role. What should you do?",["Work with the higher budget to attract better candidates","Work with the lower budget to be on the safe side","Follow the person who replied to you most recently","Raise it with both and get one budget in writing"]],
+["Your main contact at a client has left, and the new manager does not know you. What should you do first?",["Wait for the new manager to contact you when they need help","Ask for a short introduction call and share the open role status","Send your company brochure and your latest rate card","Keep working with your old contact for all the updates"]],
+["A hiring manager has not given feedback on shortlisted profiles for a week. What is the best follow-up?",["Stop working on the role until the hiring manager replies","Send the same profiles again with a new subject line","Tell the candidates that they have not been selected","Call them and explain the risk of losing the candidates"]],
+["After submission, you find that a candidate gave you a wrong notice period. What should you do?",["Inform the client promptly with the correct details","Wait to see whether the client notices the difference","Mention it to the client only after the offer is released","Ask the candidate to manage it directly with the client"]],
+["A client asks what salary their competitor, who is also your client, is offering for a similar role. What should you do?",["Share the figure, as it helps the client plan their budget","Share the figure but ask the client to keep it private","Decline, and offer general market salary data instead","Give a rough figure without naming the other client"]],
+["An overseas client gives a budget of USD 40,000 a year for a role in India. What should you do before quoting pay to candidates?",["Convert it at today's rate and quote it as the fixed salary","Confirm what the figure includes and the rupee amount to use","Quote the dollar figure and let the candidates convert it","Quote a lower amount and keep the rest for negotiation"]],
+["A selected candidate drops out two days before joining. What is the best way to handle the client?",["Wait for the joining date to pass, in case they still join","Say that the candidate is unwell and will join a little later","Tell them the role must be reopened with a higher budget","Inform them at once and offer suitable backup candidates"]],
+["A client asks you to reject all candidates of a certain gender, though the role does not need this. What should you do?",["Explain that you screen on skills, and tell your manager","Follow the request quietly, as the client makes the decision","Follow the request but tell the candidates the real reason","Ignore the request and send profiles without discussing it"]],
+["A client in Europe plans final interviews in India during Diwali week. What should you do?",["Confirm the dates and ask the candidates to adjust","Say nothing and reschedule if candidates do not attend","Tell them about the festival and suggest other dates","Tell them that India is closed for that whole month"]],
+["A candidate tells you that the client's interviewer joined 30 minutes late and spoke rudely. How should you raise this with the client?",["Do not raise it, as the client may feel offended and stop hiring","Share the facts politely and ask to hear the interviewer's side","Send a strong email to the client's senior leadership team","Ask the candidate to write a complaint directly to the client"]],
+["You find out that a client is making an offer directly to a candidate you submitted, without telling you. What should you do first?",["Call the client calmly, with your submission record and agreed terms","Tell the candidate to refuse the offer until your fee is confirmed","Stop all work for the client and send them a legal notice","Ignore it this time, so that the relationship is not affected"]],
+["After three weeks of work and four shortlisted candidates, the client changes the role completely. What is the best response?",["Continue with the same candidates and hope that one still fits","Tell the client that changes are not allowed once work has started","Start the new search at once and explain the delay to them later","Confirm the new needs in writing, reset dates and tell the candidates"]],
+["Three candidates have dropped out of the same client's process at the last minute. The client blames your screening. What is the best step?",["Tell them that last-minute drop-outs happen to every vendor","Point out that their slow process is the real cause of this","Find the cause of each drop-out and share the changes on both sides","Send more candidates each time to make up for the drop-outs"]],
+["A client keeps calling your junior recruiter late at night and uses abusive language about delays. As the account owner, what should you do?",["Tell the recruiter to ignore it, as the client is important to us","Involve your manager and set clear contact rules with the client","Ask the recruiter to stop taking any more calls from this client","Move the recruiter to another account and say nothing to the client"]]];
+const $=i=>document.getElementById(i),TIME=45,calmMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---------- The six calls. In each question, o = [reply, client's reaction if it is the wrong reply] ---------- */
+const CALLS=[
+{topic:'Candidate Engagement',title:'Three weeks of silence',who:'Candidate',look:'priya',set:'home',style:'fury',
+ ctx:"This candidate finished three interview rounds three weeks ago. The client has not given any feedback, and you have not called since.",
+ film:[['wide','mgr',"8:15 pm, at the candidate's home. Still no news about the job.",3000]],hello:"Hello, how are you?",
+ open:["How am I? I gave three interviews for this job. It has been three weeks, and nobody has called me!","I took leave from work for every round. I feel like a fool!"],
+ qs:[{q:"Why did nobody tell me anything?",right:0,why:"Own the silence first, then give the true status. No news is still an update, and the candidate should have heard it from you.",good:"Okay. Thank you for saying that. But I am still stuck here.",late:"Hello? Now you have gone silent again!",
+  o:[["I should have called you, even without news. I am sorry. The client has not given feedback yet."],["The client has not shared any feedback yet, so there was nothing new that I could really update you on.","Nothing to update? You could have told me that!"],["I understand how you feel. These things take time, and large companies are often quite slow.","Three weeks! Do you think that is normal?"],["Your interviews went well, so I was waiting to call you with some good news.","Good news? So am I selected, or are you just saying that?"]]},
+ {q:"Be honest with me. Am I selected or rejected?",right:3,why:"You do not know the result, so do not hint at one. Say so and commit to getting a clear answer.",good:"Fine. At least that is a straight answer.",late:"Your silence is not helping me.",
+  o:[["You are very likely selected. They would have told me by now if it was a no.","Very likely? I can't plan my life on very likely!"],["To be honest, such a long silence usually means that they have already chosen someone else.","So I am rejected, and you are only telling me now?"],["I can't comment on that. It is the client's decision, and they will inform us in time.","You can't comment? Then who can?"],["I don't know yet, and I won't guess. I will ask the client for a clear answer today."]]},
+ {q:"I have another offer, and they want my answer by Friday. What should I do?",right:1,why:"Do not ask them to risk a real offer for an unknown result. Use their deadline to push the client, and fix a time to call back. Asking for more time may help, but on its own it leaves the risk with them.",good:"",late:"I see. You have no answer for me.",
+  o:[["Please hold that offer for one more week. This role is much better for your long-term career.","And if you reject me after that, what will I do?"],["Don't refuse it for us. I will tell the client your deadline and call you by Thursday evening."],["You should accept it. A confirmed offer is always better than waiting for a result.","So my three interviews were for nothing?"],["Ask them for more time. Most companies will agree to extend it by a week if you request it.","And if they say no? Will you take responsibility for that?"]]}],
+ ends:[["Forget it. Please remove my profile.","The candidate withdrew."],["Okay, I will wait for your call. But not for long.","The candidate is losing trust in you."],["Thank you. Call me by Thursday, then. I will wait to hear from you.","The candidate feels heard and stays with you."]]},
+
+{topic:'Candidate Engagement',title:'Ten minutes to go',who:'Candidate',look:'arjun',set:'cafe',style:'worry',
+ ctx:"Your candidate's client interview starts at 3:00 pm. It is 2:50 pm now, and the candidate is calling you.",
+ film:[['wide','mgr',"2:50 pm, at a café. The interview starts in ten minutes.",3000]],hello:"Hi! All set for the interview?",
+ open:["Actually, no. I can't do the interview today. Please cancel it.","I know it is only ten minutes away. I am sorry. Something came up."],
+ qs:[{q:"Can you just tell them that I am not coming?",right:2,why:"The client must know at once, but the reason decides your next step. Ask it kindly. Pressure closes the conversation, and an invented illness is a lie to the client.",good:"Thank you for asking. It is not an emergency.",late:"Hello? Can you hear me?",
+  o:[["It is too late to cancel now. Please join them for a few minutes and then decide.","Join and waste everyone's time? That makes no sense."],["No problem at all. I will tell them that you are not well and ask for a slot on another day.","But I am not unwell. Please don't tell them that."],["I will tell them right away. Before I do that, can you tell me what has happened?"],["The client will be very upset with this. It may affect your chances with them later.","Are you threatening me now?"]]},
+ {q:"The truth is, I am not sure about this job any more.",right:0,why:"This is the real issue. Find the worry before you sell the role or close the profile.",good:"It is the travel. The office is two hours away from my home.",late:"Are you still there?",
+  o:[["Thank you for telling me. What is worrying you the most about this role?"],["It is a very good company. Many candidates would love to get a chance like this one.","Then please give the chance to them."],["That is fine. I will close your profile for this role and look for other candidates.","So that is it? You did not even ask me why."],["You told me last week that you were interested. I confirmed the slot based on that.","Yes, and now I have doubts. Is that a crime?"]]},
+ {q:"If I change my mind, can I still get another chance?",right:3,why:"The second chance is the client's decision, so do not promise it or rule it out. Offer to ask, and agree when the candidate will decide.",good:"",late:"Okay. I will take that as a no.",
+  o:[["Yes, of course. I will get you another slot this week. Please don't worry about it.","Are you sure? What if the client says no?"],["I am afraid not. Once a candidate cancels at the last minute, clients never agree to meet again.","Never? Then there is nothing more to talk about."],["Yes, but let us tell the client that you had a technical problem on your side today.","You want me to lie to them?"],["I can ask, but the client will decide. Think it over and tell me by eleven tomorrow."]]}],
+ ends:[["You know what, please cancel everything. Bye.","The candidate dropped out."],["Okay. I will think about it and let you know.","The candidate may not call you back."],["That is fair. I will think it over and call you by eleven.","You found the real reason and agreed a next step."]]},
+
+{topic:'Candidate Engagement',title:'The counter-offer',who:'Candidate',look:'meera',set:'balcony',style:'worry',
+ ctx:"This candidate accepted your client's offer and is serving a 60-day notice period. The joining date is two weeks away.",
+ film:[['wide','mgr',"9:40 pm, on the candidate's balcony. Two weeks to the joining date.",3000]],hello:"Hello! How is the handover going?",
+ open:["I need to tell you something. My company has offered me a 25 percent hike to stay.","My manager says they can't afford to lose me. I am really confused."],
+ qs:[{q:"It is more than your client is paying. Why should I still join?",right:1,why:"Take them back to their own reasons for leaving. Promising a match, quoting scary facts or calling them unprofessional all add pressure and no clarity.",good:"I wanted bigger projects. And I had no growth here for three years.",late:"Hello? Did you hear what I said?",
+  o:[["Let me speak to the client. I am sure they will match it if I explain the situation.","And if they don't match it? Then what?"],["That is a big decision. When we first spoke, what made you want to leave?"],["Counter-offers never work. Most people who accept them end up leaving within months.","That may be true for others. I am asking about me."],["You have already accepted our offer. Going back on it now would not look professional.","Professional? I am talking about my family's future."]]},
+ {q:"My manager has also promised me a promotion. Doesn't that change things?",right:3,why:"Do not attack the manager or push the brand. Help them test the promise: is it in writing, and does it solve the reason they wanted to leave?",good:"No, nothing is in writing. You have a point.",late:"You are very quiet.",
+  o:[["Managers say such things only to stop you. I would not believe that promise at all.","You don't even know my manager."],["A promotion is good, but our client is a much bigger brand and will look better on your CV.","I don't choose a job just for the brand."],["If they are giving you a promotion and a hike, then staying may be the better choice.","So now even you think I should stay?"],["It could. Is it in writing, with a date? And does it give you the projects you wanted?"]]},
+ {q:"They want my answer tomorrow. What do I tell them?",right:0,why:"It is their decision, so help them think and stay close with a fixed time to talk. Deciding for them, or leaving it open, both increase the risk.",good:"",late:"I thought you would help me with this.",
+  o:[["List your reasons and compare both offers. It is your decision. Can we talk at six tomorrow?"],["Tell them no. I will inform the client today that you are joining as we planned.","I have not decided yet! Please don't speak for me."],["Tell them that you need two more weeks to decide. That way you can keep both options open.","Keep both of them waiting? That does not feel right."],["Take your time and think about it. Just send me a message whenever you have decided.","A message? I called because I need to talk it through."]]}],
+ ends:[["I think I will stay where I am. Sorry.","You lost the candidate."],["Okay. I will think about it. But I can't promise anything.","The joining is now at risk."],["Thank you for not pushing me. Let us talk tomorrow at six.","The candidate is thinking clearly and still trusts you."]]},
+
+{topic:'Client Management',title:'The no-show',who:'Hiring manager',look:'vikram',set:'meeting',style:'fury',extras:1,
+ ctx:"Your candidate had a client interview at 10:00 am. It is now 10:12, and the chair is still empty. You have not heard from the candidate.",
+ film:[['clock','clock',"10:12 am. The interview was at 10:00.",2200],['wide','chair',"The panel is ready. The candidate is not here.",3200]],hello:"Hello, good morning.",
+ open:["Good morning? Where is your candidate? Three of us have been sitting here for twelve minutes!","I moved a leadership meeting for this. You have wasted my panel's time!"],
+ qs:[
+ {q:"So tell me. What happened to your candidate?",right:1,why:"You do not have the facts yet, so say so. Own the inconvenience and act on it. Defending yourself, guessing or vouching for the candidate all sound weak if they turn out wrong.",
+  good:"At least you are honest. But that does not give me my morning back.",late:"Hello? Are you there? I asked you a question!",
+  o:[["I confirmed with them last evening and again this morning, so I am as surprised as you are.","You confirmed twice and still nobody came? How does that help me?"],
+   ["I don't know yet, and I am sorry your panel was kept waiting. I will call them as soon as we finish."],
+   ["They may be stuck in traffic. Could you please give them ten more minutes to join?","They may be? Do you know, or are you guessing?"],
+   ["I am really sorry. They are a genuine candidate, so it must be something serious.","Genuine? Then where is this genuine candidate?"]]},
+ {q:"My panel is free for thirty more minutes. What can you do right now?",right:2,why:"Commit only to what you control: one call and one update at a fixed time. A rushed replacement, a new slot nobody has confirmed, or extra work for the panel can each make things worse.",
+  good:"Ten minutes. I am looking at the clock.",late:"Nothing? You have nothing to say?",
+  o:[["I have another strong candidate. I can get them on the call with you within thirty minutes.","Someone who has not even prepared? That will waste more of our time!"],
+   ["Let us move it to tomorrow at the same time. I will make sure they join this time.","Tomorrow? You don't even know if this person is still interested!"],
+   ["I will call the candidate now and update you in ten minutes, whether I reach them or not."],
+   ["Could the panel use this time to go through the other profiles I sent you last week?","So now my panel should do your work for you?"]]},
+ {q:"This is the second no-show this month. Why should I keep working with you?",right:3,why:"Accept that the question is fair, then offer facts and a change with a date. Past results, a discount or a promise you cannot control do not fix the real problem.",
+  good:"",late:"Your silence says everything.",
+  o:[["We have closed many roles for you in two years. One bad month should not change that.","That was then. I am talking about today!"],
+   ["I understand. To make up for this, we can reduce our fee when we close this role.","I don't need a discount. I need candidates who turn up!"],
+   ["I will handle your interviews personally from now on, so there will be no more no-shows.","You cannot promise what a candidate will do!"],
+   ["That is a fair question. By this evening I will send you the reasons for both, and what we will change."]]}],
+ ends:[["I have heard enough. I will speak to your manager.","The client hung up."],["I will wait for your update. But I am not happy, and I am watching this closely.","The call ended, but the client is still unhappy."],["Fair enough. Send me that today, and we will plan the next interview.","The call ended well. You kept the client."]]},
+
+{topic:'Client Management',title:'Ten profiles by tomorrow',who:'Client, New York',look:'claire',set:'newyork',style:'fury',
+ ctx:"It is 7:00 pm in India. This New York client gave you a role with a rare skill yesterday. A proper search needs about a week.",
+ film:[['wide','mgr',"Morning in New York. The client wants results now.",3000]],hello:"Good morning! How can I help?",
+ open:["You can help by moving faster! I want ten profiles in my inbox by tomorrow morning.","My last vendor did it in one day. I don't know what takes your team so long!"],
+ qs:[{q:"So, can I expect ten profiles tomorrow? Yes or no?",right:0,why:"Give a clear number you can really deliver, with a date for the rest. A false yes, a vague 'we will try' or a flat no all cost you trust.",good:"Three? That is not what I asked for. But go on.",late:"Hello? It is a simple question!",
+  o:[["Not ten good ones. You will have three screened profiles by tomorrow, and more by Friday."],["Yes, we will do it. I will ask the whole team to stay back and work on this through the night.","You said that last time, and I got four!"],["We will try our best. It is a difficult skill, but let me see what the team can do.","Try? I asked you for a yes or a no!"],["No. This role needs at least one full week, as I mentioned when we started on it.","A week? Then I will find someone faster!"]]},
+ {q:"Why can't you just send me whatever you have? I will pick.",right:2,why:"Show what it costs the client, then offer something quicker. Sending everything, quoting your process or protecting yourself from blame does not solve the problem.",good:"Fifteen minutes. Fine. That is quicker than reading bad resumes.",late:"I am waiting!",
+  o:[["Sure. I will send all the resumes that we have found so far, and you can shortlist from them.","So I do the screening? Then what am I paying you for?"],["We don't work like that. Our process is to screen every profile before we send it.","I don't care about your process. I care about results!"],["You would lose hours on poor matches. Give me fifteen minutes on your must-haves instead."],["I can send them, but then please don't blame us if the profiles are not suitable.","So you are already making excuses?"]]},
+ {q:"I need someone in this seat by the first. Can you guarantee that?",right:1,why:"Be honest about local notice periods, then say what you will do about it. A client abroad may not know that 60 days' notice is common in India.",good:"",late:"I will take that as a no.",
+  o:[["Yes, I can guarantee it. You will have someone joining you on or before the first.","I don't believe you. Nobody can promise me that!"],["I can't. In India, 60 days' notice is common. But I will mark who can join early."],["Nobody can guarantee a joining date. It depends fully on the candidate and their company.","So it is out of your hands? That does not help me!"],["If you increase the budget by twenty percent, I can surely get someone by the first.","Oh, so now it is about money?"]]}],
+ ends:[["This is not working. I will call another vendor.","You lost the role to another vendor."],["Okay, send me what you have promised. I will judge it when I see it.","The client is still doubtful."],["All right. Three by tomorrow, and the rest by Friday. Let us do that.","You stayed firm, and the client agreed."]]},
+
+{topic:'Client Management',title:'Twenty-five profiles, zero hires',who:'Client, plant head',look:'suresh',set:'factory',style:'fury',
+ ctx:"You sent this client 25 profiles in a month. Eight people were interviewed, and nobody was selected.",
+ film:[['wide','mgr',"12:30 pm, at the client's plant. The line is short of people.",3000]],hello:"Good afternoon. I was about to call you.",
+ open:["Twenty-five profiles in one month, and not one selection! What is your team doing?","My line is running short of people. This is costing me money every single day!"],
+ qs:[{q:"Do you people even understand what I need?",right:3,why:"Accept the gap and use the facts you have. The eight failed interviews will show what the job description did not say.",good:"They all had the degree. None of them had run a line like mine.",late:"See? You have no answer!",
+  o:[["We do. All 25 of the profiles matched the job description that you shared with us.","Matched on paper! Not one of them could do the job!"],["I am sorry. I will put my best recruiter on it and send 25 fresh profiles this week.","I don't want more profiles. I want the right ones!"],["We try our best, but your panel rejects most people without giving us any clear reason for it.","So now it is my panel's fault?"],["Clearly, we missed something. Eight reached the interview. Can we look at why they failed?"]]},
+ {q:"I can't spend hours explaining this again. What do you need from me?",right:0,why:"Ask for something small and exact, from the person who knows the job best. Asking for nothing repeats the mistake, and long forms waste the client's time.",good:"That I can do. Speak to my supervisor at four today.",late:"I have a factory to run. Speak up!",
+  o:[["Twenty minutes with your line supervisor and your top three must-haves. I will do the rest."],["Nothing at all. Leave it to me. I will study the job description again and fix this.","The same job description that gave me zero people?"],["Please fill in our requirement form once again, and share your feedback on all 25 of the profiles.","A form? I have a factory to run!"],["It would help if you could relax the experience criteria, so that we get more options.","Lower my standards? No way!"]]},
+ {q:"Why should I not give this to another agency today?",right:2,why:"Do not beg, boast or bargain. Offer a small, dated and checkable result, and let the client decide on that.",good:"",late:"I thought so.",
+  o:[["Another agency will need a month just to understand your plant. We already know it.","You know it? Then where are my people?"],["Please give us one last chance. We really value our relationship with your company.","I have heard that before. Give me something real!"],["You can. But by Friday I will send four people checked against your must-haves. Then decide."],["If you stay with us, I can offer you a longer free replacement period on every hire that we make for you.","Replace whom? You have not placed anyone!"]]}],
+ ends:[["We are done here. My HR team will write to you.","You lost the client."],["I will give you until Friday. But I am also speaking to another agency.","You kept the role, but now you have competition."],["Friday, then. Four good ones. Show me that you have understood.","You turned a complaint into a clear plan."]]}];
+
+/* ---------- Characters: a jointed figure whose pose values move on springs ---------- */
+const HAND={fist:'<rect x="-4" y="-16" width="35" height="32" rx="13"/><path d="M17-15V14M26-12V11" class="ln"/>',
+ open:'<rect x="-4" y="-15" width="28" height="30" rx="11"/><path d="M20-11L43-17M23-4L49-5M23 4L47 7M19 11L39 18M6-12L17-32" class="fg"/>',
+ point:'<rect x="-4" y="-15" width="31" height="31" rx="12"/><path d="M20-10L54-12" class="fg"/><path d="M18 0H27M16 8H25" class="ln"/>',
+ phone:'<rect x="6" y="-41" width="15" height="82" rx="6" fill="#15121c"/><rect x="-2" y="-16" width="29" height="32" rx="12"/>'};
+class Person{
+ constructor(id,o){this.id=id;this.o=o;this.talk=null;this.hands=['fist','fist'];this.jab=0;this.nod=0;this.k=130;
+  this.rest={hr:0,hx:0,hy:0,lean:0,ang:0,up:0,eye:1,smile:0,tn:.5,gx:0,gy:0,lx:-70,ly:92,rx:70,ry:92,open:0,wide:1,sweat:0};
+  this.c={...this.rest};this.t={...this.rest};this.v={};this.el={};this.elbow=[null,null];this.blink=1+Math.random()*3;this.seed=Math.random()*9}
+ body(){const o=this.o;return `<g id="${this.id}B"><path d="M-46-62C-84-52-104-30-108 20L-112 240H112L108 20C104-30 84-52 46-62Z" fill="${o.suit}"/><path d="M46-62C84-52 104-30 108 20L112 240H46C70 120 66 0 30-60Z" fill="${o.dark}"/>
+  ${o.open?`<path d="M-30-68L0 60L30-68Z" fill="${o.shirt}"/><path d="M-32-70L-52-34L-22-24L0 62ZM32-70L52-34L22-24L0 62Z" fill="${o.lapel}"/>`:`<path d="M-34-68Q0-30 34-68L28-54Q0-18-28-54Z" fill="${o.lapel}"/>`}
+  ${o.tie?`<path d="M-9-46H9L6-32L13 34L0 52L-13 34L-6-32Z" fill="${o.tie}"/>`:''}
+  <path d="M-21-100H21V-62Q0-38-21-62Z" fill="${o.shade}"/>
+  <g id="${this.id}H">${o.back||''}<g id="${this.id}E"><ellipse cx="-59" cy="-142" rx="11" ry="16" fill="${o.skin}"/><ellipse cx="59" cy="-142" rx="11" ry="16" fill="${o.shade}"/></g>
+  <path d="M-58-166C-58-226 58-226 58-166V-134C58-100 30-76 0-76S-58-100-58-134Z" fill="${o.skin}"/><path d="M30-207C50-198 58-184 58-166V-134C58-100 30-76 0-76C34-92 42-130 38-164Z" fill="${o.shade}"/>
+  <g id="${this.id}F"><ellipse cx="-24" cy="-144" rx="13" ry="10.5" fill="#fff"/><ellipse cx="24" cy="-144" rx="13" ry="10.5" fill="#fff"/><g id="${this.id}P"><circle cx="-23" cy="-144" r="6" fill="#201619"/><circle cx="25" cy="-144" r="6" fill="#201619"/><circle cx="-21" cy="-146.500" r="1.900" fill="#fff"/><circle cx="27" cy="-146.500" r="1.900" fill="#fff"/></g>
+  <path id="${this.id}L" fill="${o.skin}"/><path id="${this.id}W" fill="none" stroke="${o.hair}" stroke-width="8" stroke-linecap="round"/>
+  ${o.glasses?'<g fill="#ffffff18" stroke="#1d1a26" stroke-width="3.500"><rect x="-44" y="-159" width="39" height="31" rx="11"/><rect x="5" y="-159" width="39" height="31" rx="11"/><path d="M-5-147H5"/></g>':''}
+  <path d="M1-138Q12-120-1-117" fill="none" stroke="${o.line}" stroke-width="3.500" stroke-linecap="round"/>
+  <path id="${this.id}M" fill="#541a1c"/><path id="${this.id}T" fill="#fff"/><path id="${this.id}U" fill="none" stroke="${o.lip}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>${o.beard||''}</g>
+  ${o.top}<path id="${this.id}S" d="M46-196Q58-178 50-172Q40-172 46-196Z" fill="#a9e2ff"/></g></g>`}
+ arms(){const o=this.o,a=n=>`<path id="${this.id}A${n}" fill="none" stroke="${n?o.dark:o.suit}" stroke-width="41" stroke-linecap="round" stroke-linejoin="round"/><path id="${this.id}C${n}" stroke="${o.cuff}" stroke-width="33"/><g id="${this.id}N${n}" fill="${o.skin}" style="--f:${o.skin};--l:${o.line}"></g>`;return `<g id="${this.id}R">${a(0)}${a(1)}</g>`}
+ e(k){return this.el[k]||(this.el[k]=$(this.id+k))}
+ pose(p,k){Object.assign(this.t,p);this.k=k||130}
+ hand(l,r){this.hands=[l,r]}
+ step(dt,now){
+  const c=this.c,t=this.t,s=now/1000+this.seed,damp=2*Math.sqrt(this.k)*.72;
+  for(const k in t){if(k==='open'||k==='wide')continue;let v=(this.v[k]||0)+((t[k]-c[k])*this.k-(this.v[k]||0)*damp)*dt;this.v[k]=v;c[k]+=v*dt}
+  let op=0,wd=1;if(this.talk){const ch=(this.talk()||' ').toLowerCase();[op,wd]={a:[1,1],o:[.85,.6],u:[.5,.5],e:[.6,1.1],i:[.45,1.15],m:[0,1],b:[0,1],p:[0,1],' ':[.12,.95]}[ch]||[.3,.95];op*=this.loud||.7}
+  c.open+=(op-c.open)*Math.min(1,dt*22);c.wide+=(wd-c.wide)*Math.min(1,dt*18);
+  this.blink-=dt;if(this.blink<-.13)this.blink=1.4+Math.random()*3.200;
+  const eye=Math.max(.04,(this.blink<0?.04:1)*c.eye),br=Math.sin(s*2.100)*2,T=!!this.talk,id=this.id;
+  const hr=c.hr+Math.sin(s*1.100)*1.2+(T?Math.sin(s*7.300)*2.200*(this.loud||.7):0)+Math.sin(s*9)*this.nod*.3,hy=c.hy+br*.6+(T?-c.open*4:0)+Math.max(0,Math.sin(s*7))*this.nod*9,x=c.tn*11;
+  this.e('B').setAttribute('transform',`rotate(${c.lean} 0 200) translate(0 ${br})`);
+  this.e('R').setAttribute('transform',`rotate(${c.lean} 0 200)`);
+  this.e('H').setAttribute('transform',`translate(${c.hx} ${hy}) rotate(${hr} 0 -84)`);
+  this.e('F').setAttribute('transform',`translate(${x} 0)`);this.e('E').setAttribute('transform',`translate(${-x*.35} 0)`);
+  this.e('P').setAttribute('transform',`translate(${c.gx*6+Math.sin(s*.7)*.8} ${c.gy*4})`);
+  // eyelids: skin-coloured shapes that slide over the eye
+  const lid=(cx)=>{const h=21*(1-Math.min(1,eye)),y=-156,tilt=c.ang*.28*(cx<0?1:-1);return `M${cx-15} ${y}V${y+h*.62-tilt*.3+1}L${cx+15} ${y+h*.62+tilt*.3+1}V${y}ZM${cx-15}-132V${-132-h*.42}H${cx+15}V-132Z`};
+  this.e('L').setAttribute('d',lid(-24)+lid(24));
+  const b=c.ang*.42,u=-c.up*8;this.e('W').setAttribute('d',`M-40 ${-164+u-b}Q-26 ${-170+u} -10 ${-164+u+b}M10 ${-164+u+b}Q26 ${-170+u} 40 ${-164+u-b}`);
+  const w=21*c.wide+Math.max(0,c.smile)*4,cy=-98-c.smile*5-c.open*3,tp=cy+c.smile*13-c.open*7,bt=cy+c.smile*13+c.open*46;
+  const m=`M${-w} ${cy}Q0 ${tp} ${w} ${cy}Q0 ${bt} ${-w} ${cy}Z`;this.e('M').setAttribute('d',m);this.e('U').setAttribute('d',m);
+  this.e('T').setAttribute('d',c.open>.14?`M${-w*.8} ${cy-.5}Q0 ${tp+2} ${w*.8} ${cy-.5}Q0 ${tp+13*Math.min(1,c.open*2)} ${-w*.8} ${cy-.5}Z`:'');
+  this.e('S').setAttribute('opacity',Math.max(0,Math.min(1,c.sweat)));this.e('S').setAttribute('transform',`translate(0 ${(s*26%34)*c.sweat})`);
+  [[-88,-24,c.lx,c.ly,-1],[88,-24,c.rx,c.ry,1]].forEach(([sx,sy,hx,hyy,side],n)=>{
+   if(n){const j=Math.sin(s*15)*this.jab;hx+=j*5;hyy+=j*13}
+   if(this.hands[n]==='phone'){hx+=c.hx+hr*1.400;hyy+=hy}
+   const dx=hx-sx,dy=hyy-sy,d=Math.hypot(dx,dy)||1,L=Math.max(74,d/2+2),h=Math.sqrt(L*L-d*d/4),mx=sx+dx/2,my=sy+dy/2;
+   const A=[mx-dy/d*h,my+dx/d*h],B=[mx+dy/d*h,my-dx/d*h],sc=q=>q[0]*side*1.1+q[1],g=sc(A)>sc(B)?A:B;
+   let E=this.elbow[n];if(!E)E=this.elbow[n]=[...g];const f=Math.min(1,dt*(this.k>200?26:13));E[0]+=(g[0]-E[0])*f;E[1]+=(g[1]-E[1])*f;
+   const a=Math.atan2(hyy-E[1],hx-E[0]),ca=Math.cos(a),sa=Math.sin(a);
+   this.e('A'+n).setAttribute('d',`M${sx} ${sy}L${E[0]} ${E[1]}L${hx-ca*22} ${hyy-sa*22}`);
+   this.e('C'+n).setAttribute('d',`M${hx-ca*12} ${hyy-sa*12}L${hx-ca*3} ${hyy-sa*3}`);
+   const N=this.e('N'+n);if(N.dataset.h!==this.hands[n]){N.dataset.h=this.hands[n];N.innerHTML=HAND[this.hands[n]]}
+   N.setAttribute('transform',`translate(${hx} ${hyy}) rotate(${a*57.3}) scale(1 ${side<0?-1:1})`)})}
+}
+const rec=new Person('r',{skin:'#d89a6c',shade:'#bd7c50',line:'#965a36',lip:'#a1423c',hair:'#331d1a',suit:'#e9a53a',dark:'#cc8425',lapel:'#fff3da',shirt:'#fff',cuff:'#fff3da',
+ back:'<path d="M-68-160C-78-250 78-250 68-160L74-84Q46-62 32-84H-32Q-46-62-74-84Z" fill="#26140f"/>',
+ top:'<path d="M-63-140C-78-214-40-242 4-238C52-238 78-208 63-140C60-168 48-186 22-200C-8-176-44-176-56-172C-60-162-62-152-63-140Z" fill="#331d1a"/><path d="M-30-218Q6-230 40-206" fill="none" stroke="#5a3731" stroke-width="5" stroke-linecap="round"/>'});
+
+/* ---------- Two sets, 6000 units apart ---------- */
+const X=6000,sky=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const towers=[[-30,120],[35,190],[95,90],[150,230],[225,150],[290,200],[350,110],[415,170]].map(([x,h],i)=>`<rect x="${x}" y="${40-h}" width="56" height="${h}" fill="${i%2?'#d98f74':'#c67660'}"/>`+Array.from({length:Math.floor(h/26)},(_,k)=>`<path d="M${x+11} ${52-h+k*26}h10M${x+33} ${52-h+k*26}h10" stroke="#ffe0a8" stroke-width="8"/>`).join('')).join('');
+/* ---------- People who call ---------- */
+const ring_=(pts,r,f)=>pts.map(([x,y,k])=>`<circle cx="${x}" cy="${y}" r="${k||r}" fill="${f}"/>`).join('');
+const LOOK={vikram:{pitch:.85,skin:'#c68657',shade:'#ab6c42',line:'#87492a',lip:'#7c3529',hair:'#2a1c1c',suit:'#2b3858',dark:'#1e2842',lapel:'#35446b',shirt:'#fff',cuff:'#fff',tie:'#f0a92e',open:1,glasses:1,
+ top:'<path d="M-62-152C-76-218-34-240 8-236C56-236 78-200 62-150C58-170 50-184 38-192C4-180-28-182-44-194C-54-184-60-170-62-152Z" fill="#2a1c1c"/><path d="M-40-216Q-4-232 34-218" fill="none" stroke="#4c3532" stroke-width="5" stroke-linecap="round"/>'},
+priya:{fem:1,pitch:1.12,skin:'#a96c45',shade:'#8d5533',line:'#673a20',lip:'#a03a3c',hair:'#20130f',suit:'#2f8f83',dark:'#22736a',lapel:'#ffd77a',shirt:'#fff',cuff:'#ffd77a',
+ back:ring_([[-62,-180],[-76,-146],[-78,-108],[-62,-78],[62,-180],[76,-146],[78,-108],[62,-78],[-44,-214],[44,-214],[0,-226]],34,'#20130f'),
+ top:ring_([[-50,-192],[-28,-208],[0,-212],[28,-208],[50,-192],[-62,-170,17],[62,-170,17]],24,'#20130f')+'<path d="M-30-220q14-10 30-8M14-226q16 0 26 10" fill="none" stroke="#4a3027" stroke-width="5" stroke-linecap="round"/><g fill="#ffd77a"><circle cx="-57" cy="-118" r="6"/><circle cx="57" cy="-118" r="6"/></g>'},
+arjun:{pitch:1.08,skin:'#d39a6d',shade:'#b87c50',line:'#8f5833',lip:'#8f4035',hair:'#1b1513',suit:'#4a6fa5',dark:'#385787',lapel:'#5f86bf',shirt:'#f4efe6',cuff:'#5f86bf',open:1,
+ beard:'<path d="M-52-122Q-46-76 0-74Q46-76 48-122Q38-90 0-86Q-38-90-52-122Z" fill="#1b1513" opacity=".28"/>',
+ top:'<path d="M-61-158C-70-206-52-232-18-236C-6-258 50-258 60-222C74-204 68-178 61-154C58-178 50-190 34-196C6-186-26-190-44-200C-54-190-59-176-61-158Z" fill="#1b1513"/><path d="M-10-236Q20-250 46-226" fill="none" stroke="#463631" stroke-width="5" stroke-linecap="round"/>'},
+meera:{fem:1,pitch:.98,glasses:1,skin:'#c68a5e',shade:'#aa6f45',line:'#7f4c2b',lip:'#b0414e',hair:'#2a1712',suit:'#b7435e',dark:'#94324b',lapel:'#f7c9a9',shirt:'#fff',cuff:'#f7c9a9',
+ back:'<circle cx="6" cy="-252" r="31" fill="#2a1712"/><path d="M-14-266q18-14 36 2" fill="none" stroke="#5a3a30" stroke-width="5" stroke-linecap="round"/><path d="M-64-160C-74-246 74-246 64-160L60-120H-60Z" fill="#1f100c"/>',
+ top:'<path d="M-62-142C-74-214-40-240 2-238C46-240 74-212 62-142C58-172 40-194 4-214C-32-194-56-172-62-142Z" fill="#2a1712"/><g fill="#ffd77a"><circle cx="-59" cy="-120" r="5"/><circle cx="59" cy="-120" r="5"/></g>'},
+claire:{fem:1,pitch:.9,skin:'#f0c3a2',shade:'#dca27f',line:'#b0714f',lip:'#c23a43',hair:'#c98a3a',suit:'#23262e',dark:'#15171d',lapel:'#3a3f4b',shirt:'#fff',cuff:'#fff',open:1,
+ back:'<path d="M-70-160C-86-256 86-256 70-160L86-78Q58-60 38-92H-38Q-58-60-86-78Z" fill="#a86f28"/>',
+ top:'<path d="M-64-124C-80-214-42-244 0-241C50-242 80-210 64-124C62-162 52-184 30-204C10-178-34-168-56-168C-62-152-60-138-64-124Z" fill="#c98a3a"/><path d="M-36-218Q0-234 36-212" fill="none" stroke="#e7b768" stroke-width="6" stroke-linecap="round"/><path d="M-62-128Q-72-104-80-84M62-128Q72-104 80-84" fill="none" stroke="#c98a3a" stroke-width="17" stroke-linecap="round"/><g fill="#fff"><circle cx="-54" cy="-112" r="5"/><circle cx="54" cy="-112" r="5"/></g>'},
+suresh:{pitch:.74,skin:'#94603f',shade:'#794a2d',line:'#55301b',lip:'#5c2a20',hair:'#55504e',suit:'#e8702a',dark:'#c4571a',lapel:'#e6f25a',shirt:'#3b4a5c',cuff:'#3b4a5c',open:1,
+ beard:'<path d="M0-114Q-14-120-30-106Q-36-100-38-94Q-20-104 0-102Q20-104 38-94Q36-100 30-106Q14-120 0-114Z" fill="#55504e"/>',
+ top:'<path d="M-62-176V-140L-54-158V-178ZM62-176V-140L54-158V-178Z" fill="#55504e"/><path d="M-66-178C-68-262 68-262 66-178Z" fill="#ffc928"/><path d="M22-238C50-226 64-206 66-178H40C42-204 36-224 22-238Z" fill="#e0a512"/><path d="M-9-242H9L12-180H-12Z" fill="#ffdc6b"/><path d="M-80-182Q0-200 80-182L78-170Q0-186-78-170Z" fill="#e0a512"/>'}};
+const PANEL=[{skin:'#e3b08a',shade:'#c98f66',line:'#9c6644',lip:'#a5524a',hair:'#6b6470',suit:'#5b7f86',dark:'#456269',lapel:'#6d949b',shirt:'#fff',cuff:'#fff',open:1,
+ back:'<path d="M-66-160C-74-244 74-244 66-160L64-110H-64Z" fill="#565059"/>',top:'<path d="M-62-146C-72-216-36-240 4-236C48-236 74-206 62-146C54-178 34-194 0-198C-32-194-54-176-62-146Z" fill="#6b6470"/>'},{skin:'#8f5a3b',shade:'#74452b',line:'#54301d',lip:'#5e2a22',hair:'#17110f',suit:'#7b4a6b',dark:'#5f3753',lapel:'#f3e6ee',shirt:'#fff',cuff:'#f3e6ee',
+ beard:'<path d="M-50-116Q-46-72 0-70Q46-72 44-116Q34-86 0-84Q-36-86-50-116Z" fill="#17110f"/>',top:'<path d="M-60-158C-66-222-30-232 2-232C40-232 68-216 60-158C52-186 34-196 0-196S-52-186-60-158Z" fill="#17110f"/>'}];
+
+/* ---------- Places ---------- */
+const blds=(n,x0,w,base,h,a,b,lit)=>Array.from({length:n},(_,i)=>{const H=h*(.55+.45*((i*37)%11)/10),x=x0+i*w;return `<rect x="${x}" y="${base-H}" width="${w-6}" height="${H}" fill="${i%2?a:b}"/>`+Array.from({length:Math.floor(H/26)},(_,k)=>`<path d="M${x+9} ${base-H+14+k*26}h9M${x+w-26} ${base-H+14+k*26}h9" stroke="${lit}" stroke-width="8" opacity="${(i*5+k*3)%4?1:.25}"/>`).join('')}).join('');
+const cup=(x,y,c)=>`<g transform="translate(${x} ${y})"><ellipse cy="13" rx="24" ry="6" fill="#0003"/><path d="M-15-20H15L11 12H-11Z" fill="${c}"/><path d="M15-13q14 2 0 18" fill="none" stroke="${c}" stroke-width="5"/><ellipse cy="-20" rx="15" ry="4" fill="#5b3522"/></g>`;
+const papers='<g transform="translate(148 128)"><path d="M-42-8L30-16L46 10L-34 18Z" fill="#fff"/><path d="M-26 0L18-6M-22 8L28 1" stroke="#c9bfc9" stroke-width="4"/></g>';
+const pot=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-40Q-60-120-34-160Q0-120 0-40Q10-140 52-160Q60-100 0-40Q-50-70-80-66Q-50-20 0-36Q40-80 78-70Q60-24 0-36" fill="#3f9a6d"/><path d="M-32-44H32L24 4H-24Z" fill="${c}"/></g>`;
+const SETS={
+meeting:{wall:['#b8503a','#a93526','#3b8f88'],table:['#a4694a','#c98a66','#7d4a34'],back:`<rect x="142" y="-258" width="436" height="266" fill="#5d2418"/><g clip-path="url(#w1)"><rect x="150" y="-250" width="420" height="250" fill="url(#g1)"/><g transform="translate(150 -40)">${towers}</g></g><path d="M290-250V0M430-250V0" stroke="#5d2418" stroke-width="9"/>
+ <path d="M150 0L-420 520H260L570 0Z" fill="#ffd9a0" opacity=".12"/>
+ <rect x="-560" y="-240" width="300" height="190" rx="8" fill="#fff" opacity=".93"/><path d="M-530-200h130M-530-170h200M-530-140h160" stroke="#c9bfc9" stroke-width="9" stroke-linecap="round"/><path d="M-530-80l50-26 44 14 60-40 56 10" fill="none" stroke="#d9482f" stroke-width="7" stroke-linejoin="round"/>
+ <g transform="translate(-172 -206)"><circle r="37" fill="#1d1a26"/><circle r="31" fill="#fff"/><path d="M0-26V-21M26 0H21M0 26V21M-26 0H-21" stroke="#1d1a26" stroke-width="3"/><path d="M0 0L-13-9.500" stroke="#1d1a26" stroke-width="5" stroke-linecap="round"/><path d="M0 0L22-7" stroke="#1d1a26" stroke-width="4" stroke-linecap="round"/><path id="sec" d="M0 6V-24" stroke="#d9331f" stroke-width="2"/></g>
+ `,props:cup(-140,104,'#fff')+papers,front:`<g id="chair"><path d="M-92 420L-104 176Q-102 134-58 132H58Q102 134 104 176L92 420Z" fill="#221c30"/><path d="M-76 400L-86 184Q-84 152-52 150H52Q84 152 86 184L76 400Z" fill="#342b49"/><path d="M-60 176Q0 164 60 176" stroke="#4b3f67" stroke-width="7" fill="none" stroke-linecap="round"/></g>`},
+home:{wall:['#c9925a','#b96f42','#7fa28f'],table:['#7d5138','#a16f50','#5c3827'],
+ back:`<rect x="-470" y="-270" width="220" height="240" fill="#6b4326"/><rect x="-460" y="-260" width="200" height="220" fill="url(#dusk)"/><g>${blds(5,-458,40,-40,110,'#5d4274','#6f4f82','#ffd98a')}</g><path d="M-360-260V-40" stroke="#6b4326" stroke-width="8"/><path d="M-486-280Q-440-160-480-10H-520V-280ZM-240-280Q-284-160-244-10H-210V-280Z" fill="#8c3f4d"/>
+ <rect x="-176" y="-256" width="76" height="92" fill="#6b4326"/><rect x="-168" y="-248" width="60" height="76" fill="#f3dfb8"/><path d="M-168-190l22-26 16 16 22-22v50h-60Z" fill="#6aa287"/>
+ <rect x="250" y="-270" width="230" height="330" fill="#6b4326"/><path d="M260-260H470V-166H260ZM260-156H470V-62H260ZM260-52H470V50H260Z" fill="#4e2f1a"/>${[0,1,2].map(r=>Array.from({length:9},(_,i)=>{const h=52+((i*7+r*5)%5)*7;return `<rect x="${266+i*21}" y="${-166+r*104-h}" width="17" height="${h}" fill="${['#e0a63a','#c5523f','#3f7f8c','#efe0c2','#7a5a8c'][(i+r)%5]}"/>`}).join('')).join('')}
+ <circle cx="190" cy="-190" r="120" fill="#ffe2a0" opacity=".28"/><path d="M160-160L174-222H206L220-160Z" fill="#fff0c9"/><path d="M190-160V60" stroke="#4e2f1a" stroke-width="7"/>
+ <path d="M-230 240V6Q-228-44-176-46H176Q228-44 230 6V240Z" fill="#3e6377"/><path d="M0-46V240" stroke="#335365" stroke-width="5"/><path d="M-216 60Q-216-20-160-34H-150V200H-216Z" fill="#e0a63a"/>`,
+ props:cup(-140,104,'#ffd77a')+'<g transform="translate(150 122)"><path d="M-46-12H40L52 12H-40Z" fill="#3f7f8c"/><path d="M-38-18H42L52 6H-32Z" fill="#fff"/></g>'},
+cafe:{wall:['#33584e','#5d4436','#3e7d6c'],table:['#c99a62','#e6c08c','#9a7042'],
+ back:`<rect x="190" y="-280" width="330" height="290" fill="#20362f"/><rect x="202" y="-268" width="306" height="266" fill="url(#g2)"/><g>${blds(5,206,60,-2,190,'#e2b48c','#cf9a78','#fff3d6')}</g><path d="M202-60H508V-2H202Z" fill="#9db0a4"/><path d="M355-268V-2" stroke="#20362f" stroke-width="9"/><path d="M190-280H520L506-222Q486-206 466-222Q446-206 426-222Q406-206 386-222Q366-206 346-222Q326-206 306-222Q286-206 266-222Q246-206 226-222Q206-206 190-222Z" fill="#d9583f"/>
+ <rect x="-480" y="-262" width="240" height="150" rx="6" fill="#1a2421"/><path d="M-456-232h90M-456-206h130M-456-180h110M-456-154h120M-300-232h34M-300-206h34M-300-180h34M-300-154h34" stroke="#e9e0cc" stroke-width="7" stroke-linecap="round"/>
+ <rect x="-520" y="-40" width="330" height="300" fill="#7a4d33"/><path d="M-530-52H-180V-34H-530Z" fill="#e6c08c"/><path d="M-470-52v-64h110v64Z" fill="#c8ced1"/><path d="M-456-104h82v18h-82ZM-440-76v22M-410-76v22M-380-76v22" stroke="#5b666c" stroke-width="6" fill="#5b666c"/><path d="M-330-52v-34h26v34ZM-292-52v-44h26v44ZM-254-52v-34h26v34Z" fill="#d9a441"/>
+ ${[-150,150].map(x=>`<path d="M${x}-900V-262" stroke="#15201d" stroke-width="5"/><circle cx="${x}" cy="-222" r="64" fill="#ffe2a0" opacity=".25"/><path d="M${x-34}-224Q${x}-292 ${x+34}-224Z" fill="#d9583f"/><circle cx="${x}" cy="-220" r="11" fill="#fff3c9"/>`).join('')}`,
+ props:cup(-142,106,'#fff')+'<g transform="translate(150 118)"><path d="M-54 14L-40-58H46L52 14Z" fill="#3c444d"/><path d="M-45 7L-33-50H39L44 7Z" fill="#7ec3d8"/><path d="M-64 14H60L66 23H-70Z" fill="#cfd6db"/></g>'},
+balcony:{wall:['#1f2856','#3a2350','#234a66'],table:['#8b7f92','#b3a8ba','#5c5266'],
+ back:`<path d="M-3000-3000H3000V-60H-3000Z" fill="url(#night)" opacity=".75"/>${Array.from({length:46},(_,i)=>`<circle cx="${-620+(i*173)%1240}" cy="${-420+(i*97)%330}" r="${1.5+i%3*.8}" fill="#fff" opacity="${.4+i%4*.18}"/>`).join('')}
+ <circle cx="205" cy="-215" r="70" fill="#fff4cf" opacity=".14"/><circle cx="205" cy="-215" r="38" fill="#fff4cf"/><circle cx="192" cy="-226" r="7" fill="#e6d6a3"/><circle cx="216" cy="-204" r="10" fill="#e6d6a3"/>
+ <g opacity=".75">${blds(24,-760,64,90,250,'#2c3568','#343e76','#ffd77a')}</g>${blds(14,-760,112,110,150,'#151b3f','#1a2149','#ffbf5e')}
+ <path d="M-640-300Q-330-190 0-268Q330-190 640-300" fill="none" stroke="#0d1230" stroke-width="4"/>${Array.from({length:17},(_,i)=>{const t=i/16*2-1,x=t*620,u=Math.abs(Math.abs(t)-.5)*2;return `<circle cx="${x}" cy="${-222-u*u*42}" r="16" fill="#ffcf70" opacity=".22"/><circle cx="${x}" cy="${-222-u*u*42}" r="6.500" fill="#ffe6a8"/>`}).join('')}
+ ${pot(-300,96,1.1,'#c5694a')}${pot(310,96,.95,'#e0cdb4')}`,
+ props:cup(-142,106,'#f7c9a9')},
+newyork:{wall:['#53627c','#7d3f4c','#4d8781'],table:['#e4dfd6','#ffffff','#b9b2a6'],
+ back:`<rect x="-560" y="-300" width="1120" height="330" fill="#36425a"/><rect x="-548" y="-288" width="1096" height="306" fill="url(#dawn)"/><circle cx="-190" cy="-130" r="34" fill="#fff3cf"/>
+ <g opacity=".6">${blds(18,-545,61,18,170,'#a9a6bd','#b9b3c6','#fff0cc')}</g><g transform="translate(210 0)"><path d="M-34 18V-150H-24V-196H-12V-226H-4V-282H4V-226H12V-196H24V-150H34V18Z" fill="#6f7597"/><path d="M-16-140V10M0-180V10M16-140V10" stroke="#ffe3a6" stroke-width="5" stroke-dasharray="9 9"/></g><g transform="translate(-330 0)"><path d="M-30 18V-130L0-262L30-130V18Z" fill="#79809f"/><path d="M-12-120V10M12-120V10" stroke="#ffe3a6" stroke-width="5" stroke-dasharray="9 9"/></g>
+ ${blds(10,-548,110,18,96,'#565d80','#4b5273','#ffe3a6')}<path d="M-280-288V18M0-288V-200M280-288V18" stroke="#36425a" stroke-width="10"/><path d="M-560 18H560V32H-560Z" fill="#2b354a"/>`,
+ props:'<g transform="translate(-145 100)"><ellipse cy="19" rx="22" ry="6" fill="#0002"/><path d="M-17-34H17L12 18H-12Z" fill="#fff"/><path d="M-16-16H16L13.500 4H-13.500Z" fill="#2f7a5c"/><path d="M-20-42H20V-33H-20Z" fill="#23262e"/></g>'+papers},
+factory:{wall:['#7f8a93','#8d5247','#689a92'],table:['#56616b','#7d8993','#39424a'],
+ back:`<path d="M-3000-300H3000V-280H-3000Z" fill="#4d565e"/><path d="M-3000-226H3000V-212H-3000Z" fill="#4d565e"/><path d="${Array.from({length:20},(_,i)=>`M${-800+i*80}-282L${-760+i*80}-222L${-720+i*80}-282`).join('')}" fill="none" stroke="#4d565e" stroke-width="8"/>${[-250,250].map(x=>`<path d="M${x-44}-212H${x+44}L${x+30}-196H${x-30}Z" fill="#fff6d2"/><path d="M${x-30}-196H${x+30}L${x+130} 60H${x-130}Z" fill="#fff6d2" opacity=".13"/>`).join('')}
+ <g><rect x="-480" y="-150" width="250" height="230" rx="8" fill="#3f6f8f"/><rect x="-480" y="-150" width="250" height="34" fill="#345d79"/><rect x="-456" y="-96" width="110" height="78" rx="5" fill="#13212c"/><path d="M-446-40l18-22 16 12 20-30 14 24h14" fill="none" stroke="#63e2a5" stroke-width="5"/><g><circle cx="-316" cy="-84" r="11" fill="#63e2a5"/><circle cx="-284" cy="-84" r="11" fill="#ffc928"/><circle cx="-252" cy="-84" r="11" fill="#e5483a"/></g><path d="M-326-50h84M-326-34h84M-326-18h84" stroke="#28495f" stroke-width="7"/></g>
+ <g><rect x="190" y="-10" width="600" height="20" rx="10" fill="#2f373e"/><path d="M196 0H780" stroke="#59646d" stroke-width="5" stroke-dasharray="14 10"/><path d="M230 10V90M420 10V90" stroke="#2f373e" stroke-width="12"/>${[230,330,430,530].map(x=>`<rect x="${x-34}" y="-70" width="68" height="60" fill="#d9a066"/><path d="M${x-8}-70h16v60h-16Z" fill="#b97f49"/>`).join('')}<path d="M300-226V-150H345" fill="none" stroke="#e8702a" stroke-width="20" stroke-linejoin="round"/><circle cx="300" cy="-150" r="17" fill="#c4571a"/><path d="M345-160v30M330-132h30v16h-30Z" stroke="#39424a" stroke-width="7" fill="none"/></g>
+ <path d="M-3000 52H3000V78H-3000Z" fill="#ffc928"/><path d="${Array.from({length:50},(_,i)=>`M${-1000+i*40} 78L${-980+i*40} 52H${-962+i*40}L${-982+i*40} 78Z`).join('')}" fill="#23282d"/>`,
+ props:'<g transform="translate(-145 112)"><rect x="-13" y="-34" width="26" height="50" rx="4" fill="#23282d"/><path d="M6-34V-62" stroke="#23282d" stroke-width="6"/><rect x="-8" y="-28" width="16" height="13" fill="#63e2a5"/><path d="M-7-6H7M-7 0H7M-7 6H7" stroke="#5f6a73" stroke-width="3"/></g><g transform="translate(150 122)"><path d="M-44-18H38L54 16H-34Z" fill="#a9713f"/><path d="M-35-13H33L45 11H-27Z" fill="#fff"/><path d="M-22-6H22M-17 2H28" stroke="#b7b2ab" stroke-width="4"/></g>'}};
+function buildSet(S,extras){const [t,e,f]=S.table,x=extras.length;return `<rect id="wallA" x="-3000" y="-3000" width="6000" height="6000"/><rect x="-3000" y="10" width="6000" height="3000" fill="#000" opacity=".16"/>${S.back}
+ ${x?`<g transform="translate(-265 12) scale(.92)">${extras[0].body()}</g><g transform="translate(265 12) scale(-.92 .92)">${extras[1].body()}</g>`:''}${mgr.body()}
+ <path d="M-520 80H520L640 170H-640Z" fill="${t}"/><path d="M-520 80H520L528 87H-528Z" fill="${e}"/><rect x="-3000" y="170" width="6000" height="3000" fill="${f}"/><path d="M-640 170H640V182H-640Z" fill="#000" opacity=".18"/><g id="cups">${S.props}</g>
+ ${x?`<g transform="translate(-265 12) scale(.92)">${extras[0].arms()}</g><g transform="translate(265 12) scale(-.92 .92)">${extras[1].arms()}</g>`:''}${mgr.arms()}${S.front||''}`}
+let mgr,extras=[];
+$('film').innerHTML=`<defs>${sky('g1','#ffd9a0','#f3a27c')}${sky('g2','#a9dcec','#e6f5f2')}${sky('dusk','#5b4a8a','#f2a27a')}${sky('dawn','#a9c4e0','#ffd9b0')}${sky('night','#11173a','#3a3f7d')}<clipPath id="w1"><rect x="150" y="-250" width="420" height="250"/></clipPath></defs>
+<style>.fg{fill:none;stroke:var(--f);stroke-width:10;stroke-linecap:round}.ln{fill:none;stroke:var(--l);stroke-width:2.500;stroke-linecap:round}</style>
+<g id="setA"></g>
+<g id="setB" transform="translate(${X} 0)"><rect x="-3000" y="-3000" width="6000" height="6000" fill="#1f6a70"/><rect x="-3000" y="10" width="6000" height="3000" fill="#000" opacity=".16"/>
+ <rect x="-420" y="-262" width="250" height="250" fill="#124449"/><rect x="-410" y="-252" width="230" height="230" fill="url(#g2)"/><path d="M-410-70q50-46 100-14q50-50 130 0V-22H-410Z" fill="#6bb08e"/><path d="M-295-252V-22M-410-140H-180" stroke="#124449" stroke-width="8"/>
+ <g transform="translate(150 -230)"><rect width="230" height="150" rx="6" fill="#c69565"/><g><rect x="16" y="18" width="52" height="46" fill="#ffd45e"/><rect x="84" y="14" width="52" height="46" fill="#ff9d84"/><rect x="152" y="22" width="52" height="46" fill="#fff"/><rect x="24" y="82" width="52" height="46" fill="#a9e2d4"/><rect x="100" y="78" width="96" height="52" fill="#fff"/><path d="M112 94h64M112 110h46" stroke="#b7a895" stroke-width="5"/></g></g>
+ <g transform="translate(330 78)"><path d="M0-40Q-60-120-34-160Q0-120 0-40Q10-140 52-160Q60-100 0-40Q-50-70-80-66Q-50-20 0-36Q40-80 78-70Q60-24 0-36" fill="#3f9a6d"/><path d="M-32-44H32L24 4H-24Z" fill="#e8dccb"/></g>
+ <g transform="scale(-1 1)">${rec.body()}</g>
+ <path d="M-560 80H560L680 170H-680Z" fill="#dfb585"/><path d="M-560 80H560L568 87H-568Z" fill="#f2d2aa"/><rect x="-3000" y="170" width="6000" height="3000" fill="#a87648"/>
+ <g transform="translate(-175 112)"><path d="M-66 10L-50-74H44L52 10Z" fill="#39424f"/><path d="M-57 4L-43-66H37L44 4Z" fill="#57636f"/><path d="M-78 10H64L70 20H-84Z" fill="#cfd6db"/></g>
+ <g id="cell" transform="translate(140 118)"><path d="M-46 8L-34-14H40L30 8Z" fill="#15121c"/><path d="M-39 5L-29-11H34L26 5Z" fill="#46d39a"/><g id="waves" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M-62-6q-8-14 4-26M62-10q8-14-4-24M-78 0q-14-24 6-44M78-4q14-24-6-42"/></g></g>
+ <g transform="scale(-1 1)">${rec.arms()}</g></g>`;
+$('fx').innerHTML=Array.from({length:44},(_,i)=>{const a=i/44*6.283,w=.02+.03*((i*7)%5)/5,r=52+((i*13)%7)*5;return `<path d="M${Math.cos(a)*r} ${Math.sin(a)*r}L${Math.cos(a-w)*170} ${Math.sin(a-w)*170}L${Math.cos(a+w)*170} ${Math.sin(a+w)*170}Z" fill="#fff"/>`}).join('');
+
+/* ---------- Camera ---------- */
+const cam={x:0,y:0,H:520,W:640,l:0,t:0,r:1,b:1},aim={...cam};let shake=0,ease=2.5,ringing=false,hop=0;
+const SHOT={wide:[0,0,500,700],chair:[-20,60,360,420],clock:[-172,-190,170,190],mgr:[0,-66,350,330],mgrIn:[8,-118,250,240],mgrLow:[0,-50,400,390],rec:[X,-62,350,340],recIn:[X,-112,250,240],desk:[X+30,-20,400,430]};
+function frame(name,snap,e){[aim.x,aim.y,aim.H,aim.W]=SHOT[name];ease=e||2.5;region();if(snap){Object.assign(cam,aim)}
+ const b=aim.x>3000;$('setA').style.display=b?'none':'';$('setB').style.display=b?'':'none';if($('chair'))$('chair').style.display=name==='wide'||name==='chair'?'':'none'}
+function region(){const w=innerWidth,h=innerHeight,P=$('panel');aim.l=0;aim.t=0;aim.r=1;aim.b=1;
+ if(!P.hidden){if(w>=900)aim.r=1-(P.offsetWidth+28)/w;else aim.b=Math.max(.24,1-P.offsetHeight/h)}else if(!$('cap').hidden)aim.b=1-Math.min(.32,($("cap").offsetHeight+34)/h)}
+async function cutTo(name){$('cut').classList.add('on');await new Promise(r=>setTimeout(r,170));frame(name,true);$('cut').classList.remove('on')}
+let last=performance.now();
+function loop(now){
+ const dt=Math.min(.033,(now-last)/1000);last=now;const f=1-Math.exp(-dt*(calmMotion?60:ease));for(const k in cam)cam[k]+=(aim[k]-cam[k])*f;
+ const w=innerWidth,h=innerHeight,rw=(cam.r-cam.l)*w,rh=(cam.b-cam.t)*h,s=Math.min(rh/cam.H,rw/cam.W);shake*=Math.exp(-dt*6);
+ const j=calmMotion?0:shake*14,dx=Math.sin(now*.071)*j+Math.sin(now/1900)*2,dy=Math.cos(now*.093)*j+Math.cos(now/2300)*1.5;
+ $('film').setAttribute('viewBox',`${cam.x-(cam.l*w+rw/2)/s+dx} ${cam.y-(cam.t*h+rh/2)/s+dy} ${w/s} ${h/s}`);
+ if(aim.x>3000){rec.step(dt,now);const z=ringing&&!calmMotion?Math.sin(now*.09)*((now%1400)<800?1:0):0;$('cell').setAttribute('transform',`translate(${140+z*2.500} ${118-Math.abs(z)*2}) rotate(${z*3})`);$('waves').style.opacity=ringing&&(now%1400)<800?1:0}
+ else{mgr.step(dt,now);extras.forEach(p=>p.step(dt,now));if($('sec'))$('sec').setAttribute('transform',`rotate(${Math.floor(now/1000)*6})`);hop*=Math.exp(-dt*7);$('cups').setAttribute('transform',`translate(0 ${-Math.abs(Math.sin(now*.02))*hop*22})`)}
+ requestAnimationFrame(loop)}
+
+/* ---------- Sound ---------- */
+let ac=null;const synth=window.speechSynthesis;if(synth)synth.getVoices();
+const tone=(f,t,d,g=.12,type='sine',to)=>{if(!ac)return;const o=ac.createOscillator(),a=ac.createGain(),n=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);a.gain.setValueAtTime(g,n);a.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(a).connect(ac.destination);o.start(n);o.stop(n+d)};
+const thump=()=>{tone(130,0,.28,.7,'sine',38);tone(420,0,.06,.16,'square',90)},ding=()=>[523,659,784].forEach((f,i)=>tone(f,i*.12,.5,.13)),dead=()=>[0,.5,1].forEach(t=>tone(425,t,.28,.1)),tick=()=>tone(1900,0,.03,.07,'square'),trill=()=>{for(let i=0;i<8;i++)tone(i%2?880:1100,i*.09,.09,.09,'triangle')};
+function voiceFor(who){const v=synth?synth.getVoices().filter(x=>/^en/i.test(x.lang)):[],man=/Prabhat|Ravi|Rishi|Guy|Ryan|Andrew|David|Daniel|George|Mark|\bMale/i,lady=/Neerja|Heera|Veena|Aria|Sonia|Jenny|Zira|Samantha|Karen|Female/i,fem=who===rec||who.o.fem,re=fem?lady:man,rank=x=>(re.test(x.name)?4:0)+(/IN$/i.test(x.lang)?2:0)+(/natural/i.test(x.name)?3:0);v.sort((a,b)=>rank(b)-rank(a));
+ // Callers rotate through the voices that suit them, so that they do not all sound the same.
+ const fit=v.filter(x=>re.test(x.name));if(who===rec||!fit.length)return v[0];const pool=fem&&fit.length>1?fit.slice(1,4):fit.slice(0,3);return pool[ci%pool.length]}
+
+/* ---------- Direction: speaking, gestures, story ---------- */
+let run=0,cut=null,skipping=false,clock=0,bell=0;const dead_=id=>id!==run;
+const beat=ms=>new Promise(r=>{if(skipping)return r();const t=setTimeout(fin,ms);function fin(){clearTimeout(t);cut=null;r()}cut=fin});
+const mood=m=>document.body.className=m;
+const show=n=>{for(let i=0;i<7;i++)$('s'+i).hidden=i!==n;$('panel').hidden=n<0;$('cap').hidden=n>=0||!$('cap').textContent;$('skip').hidden=n>=0||!PREVIEW;region();if(n>=0)$('s'+n).querySelector('[tabindex]').focus({preventScroll:true})};
+const caption=(who,text)=>{$('cap').innerHTML=`<small></small>`;$('cap').firstChild.textContent=who;text.split(' ').forEach(w=>{const s=document.createElement('span');s.textContent=w+' ';$('cap').append(s)});$('cap').hidden=$('panel').hidden?false:true;region()};
+const lit=n=>{let k=0;for(const s of $('cap').querySelectorAll('span')){s.className=k<=n?'on':'';k+=s.textContent.length}};
+function say(p,text,acts=[]){return new Promise(done=>{
+ if(skipping)return done();
+ let over=false,guard=0,base=0,t0=performance.now();const rate=p===mgr?(call.style==='fury'?1.08:.98):1,cps=15.5*rate,read=text.length/cps*1000+500,start=t0,q=[...acts];
+ caption(p===mgr?call.who:'You',text);
+ const pos=()=>Math.min(text.length-1,base+(performance.now()-t0)/1000*cps),iv=setInterval(()=>{const n=pos();lit(n);while(q.length&&n/text.length>=q[0][0])q.shift()[1]()},50);
+ p.talk=()=>pos()>=text.length-1?' ':text[Math.floor(pos())];
+ const end=()=>{if(over)return;over=true;clearTimeout(guard);clearInterval(iv);p.talk=null;lit(1e4);cut=null;try{synth&&synth.cancel()}catch(e){}done()};
+ cut=end;const v=voiceFor(p);guard=setTimeout(end,v?read*2+2500:read);if(!v)return;
+ const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=rate;u.pitch=p===mgr?call&&mgr.o.pitch||1:1.05;
+ const early=()=>{if(over)return;const gone=performance.now()-start;if(gone>read*.45)end();else{clearTimeout(guard);guard=setTimeout(end,read-gone)}};
+ u.onboundary=e=>{if(e.charIndex>=0){base=e.charIndex;t0=performance.now()}};u.onend=early;u.onerror=early;synth.speak(u)})}
+const slam=()=>{mgr.hand('phone','fist');mgr.pose({rx:78,ry:-120,lean:-3},260);setTimeout(()=>{mgr.pose({rx:74,ry:96,lean:4,hy:8},620);setTimeout(()=>{thump();shake=1;hop=1;$('fx').classList.remove('hit');void $('fx').getBoundingClientRect();$('fx').classList.add('hit');extras.forEach(p=>p.pose({up:1,eye:1.2,hy:-7},300))},90)},190)};
+const FURY={ang:20,up:-.4,eye:.82,smile:-.9,tn:.6,gx:.3},EAR={lx:-66,ly:-128};
+const out=()=>{mgr.jab=0;mgr.hand('phone','open');mgr.pose({rx:172,ry:-62,lean:-2,hr:-5,hy:0},170)},point=()=>{mgr.hand('phone','point');mgr.pose({rx:150,ry:-92,lean:3,hr:4,hy:3},200);mgr.jab=1},chest=()=>{mgr.jab=0;mgr.hand('phone','open');mgr.pose({rx:22,ry:8,lean:-1,hr:3,hy:0},170)};
+const temple=()=>{mgr.jab=0;mgr.hand('phone','open');mgr.pose({rx:92,ry:-160,lean:2,hr:7,hy:4,eye:.75},150)};
+const ACT={fury:{open:[[.13,out],[.42,point],[.8,slam]],open2:[[0,chest],[.55,point],[.86,slam]],bad:[[0,out],[.4,point],[.8,slam]],ask:point},
+ worry:{open:[[.12,out],[.55,temple]],open2:[[0,chest],[.5,out]],bad:[[0,out],[.55,chest]],ask:out}};
+const WORRY={ang:-11,up:.35,eye:1,smile:-.55,tn:.5,gx:.2,gy:.2};
+const PREVIEW=false,KEY='recruiter-quiz-v1';
+let ci=0,call=CALLS[0],marks=[],step=0,res=[];
+/* ---------- One journey: name, 40 written questions, 6 calls, result ---------- */
+let st=null;const WTIME=60;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const keep=()=>{st.c=res;save()};
+function home(){
+ load(3);const back=st&&st.name;$('kick').textContent='Candidate Engagement and Client Management';$('ttl').textContent=back?'Welcome back':'Recruiter quiz';
+ const w=back?st.w.length:0,c=back?st.c.length:0;
+ $('ctx').textContent=back?`${st.name}, your progress is saved on this device. ${w<WQ.length?`Next is question ${w+1} of ${WQ.length}.`:`Next is call ${c+1} of ${CALLS.length}.`}`:'46 questions, one point each: 40 written, then 6 phone calls. A call earns its point only if all three of your replies are right.';
+ $('how').hidden=!!back;$('form').hidden=!!back;$('other').hidden=!back;$('play').textContent=back?'Continue':'Start';$('play').onclick=begin;show(0);frame('wide',true)}
+function begin(){
+ if(!st){const n=$('name').value.trim(),e=$('emp').value.trim();if(n.length<3||!e){$('need').hidden=false;(n.length<3?$('name'):$('emp')).focus();return}
+  $('need').hidden=true;st={id:Date.now().toString(36)+Math.random().toString(36).slice(2,10),name:n,emp:e,t0:Date.now(),w:[],c:[],sent:null};res=[];save()}
+ if(st.w.length<WQ.length)written(st.w.length);else if(st.c.length<CALLS.length)intro(st.c.length);else total()}
+function written(k){
+ const [q,o]=WQ[k];let pick=-1;clearInterval(clock);mood('');$('cap').textContent='';
+ $('wk').textContent=`Part 1: ${k<20?'Candidate Engagement':'Client Management'}. Question ${k+1} of ${WQ.length}`;$('wq').textContent=q;
+ $('wo').replaceChildren(...o.map((t,i)=>{const b=document.createElement('button'),l=document.createElement('b'),s=document.createElement('span');l.textContent='ABCD'[i];s.textContent=t;b.append(l,s);b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{pick=i;[...$('wo').children].forEach((x,j)=>x.setAttribute('aria-pressed',j===i));$('wn').disabled=false};return b}));
+ $('wn').disabled=true;$('wn').textContent=k===WQ.length-1?'Finish Part 1':'Next';
+ rec.hand('fist','fist');rec.pose({...rec.rest,up:.4,gx:k%2?.6:-.4,gy:-.3,hr:k%2?-4:4,smile:.1,rx:18,ry:-58});show(5);$('panel').scrollTop=0;frame('rec',k===0||aim.x<3000);
+ const end=Date.now()+WTIME*1000,go=()=>{clearInterval(clock);st.w[k]=pick;save();k<WQ.length-1?written(k+1):rest()};
+ $('wn').onclick=go;const draw=()=>{const s=Math.max(0,(end-Date.now())/1000);$('wt').firstElementChild.style.width=s/WTIME*100+'%';$('wt').className='bar'+(s<10?' low':'');if(s<=0)go()};clock=setInterval(draw,200);draw()}
+function rest(){rec.pose({...rec.rest,smile:.9,up:.5});show(6);frame('rec',false)}
+async function total(){
+ const id=run;rec.hand('fist','fist');rec.pose({...rec.rest,smile:.6,up:.4});show(4);$('panel').scrollTop=0;frame('rec',aim.x<3000);
+ if(!st.sent){
+  $('sum').textContent='';$('table').replaceChildren();$('retry').hidden=true;$('note').textContent='Sending your result. Please keep this page open.';
+  try{
+   if(!SHEET_URL)throw new Error('off');
+   const L=i=>i<0||i==null?'-':'ABCD'[i],r=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify({id:st.id,name:st.name,emp:st.emp,minutes:Math.round((Date.now()-st.t0)/60000),w:st.w.map(L).join(''),c:st.c.flat().map(L).join('')})}),d=await r.json();
+   if(!d.ok)throw new Error(d.error||'refused');st.sent={w:d.w.map(Number),c:d.c.map(Number),r:Number(d.replies)};save();
+  }catch(e){
+   if(dead_(id))return;$('note').textContent=SHEET_URL?'Your result has not been sent yet. Your answers are safe on this device. Check your internet and try again.':'This is a test copy. It is not connected to the Google Sheet, so nothing was sent.';$('retry').hidden=!SHEET_URL;return}}
+ if(dead_(id))return;const S=st.sent,rows=[['Part 1: written questions',S.w,20],['Part 2: calls',S.c,3]],sum=[...S.w,...S.c].reduce((a,b)=>a+b,0);
+ $('note').textContent=`Thank you, ${st.name}. Your result has been sent. In the calls, ${S.r} of your 18 replies were right.`;$('sum').textContent=`${sum} / 46`;$('retry').hidden=true;
+ $('table').innerHTML=rows.map(([t,v,m])=>`<div class="grp"><h3>${t}<span>${v[0]+v[1]} / ${m*2}</span></h3>${['Candidate Engagement','Client Management'].map((n,i)=>`<div class="ln2"><span>${n}</span><i><u style="width:${v[i]/m*100}%"></u></i><b>${v[i]} / ${m}</b></div>`).join('')}</div>`).join('');
+ if(sum>=28)ding()}
+function newPerson(){try{localStorage.removeItem(KEY)}catch(e){}st=null;res=[];$('name').value=$('emp').value='';home()}
+const face=()=>call.style==='fury'?FURY:WORRY,heat=()=>call.style==='fury'?'angry':'tense';
+const pts=k=>res[k]?res[k].filter((m,i)=>m===CALLS[k].qs[i].right).length:0;
+function load(k){
+ run++;skipping=false;clearInterval(clock);clearInterval(bell);ringing=false;cut&&cut();mood('');ci=k;call=CALLS[k];marks=[];step=0;
+ const S=SETS[call.set],st=document.body.style;[['--w',0],['--wa',1],['--wc',2]].forEach(([n,i])=>st.setProperty(n,S.wall[i]));
+ mgr=new Person('m',LOOK[call.look]);extras=call.extras?[new Person('p',PANEL[0]),new Person('q',PANEL[1])]:[];$('setA').innerHTML=buildSet(S,extras);
+ rec.jab=rec.nod=0;rec.talk=null;rec.pose({...rec.rest});rec.hand('fist','fist');rec.loud=.65;mgr.loud=1;
+ mgr.pose({...(call.style==='fury'?{ang:12,smile:-.6}:{ang:-9,smile:-.4,up:.3}),gy:.6,rx:60,lx:-60});
+ if(extras[0]){extras[0].pose({gx:.7,smile:-.3,tn:.7,lx:-40,ly:60});extras[1].pose({gx:.2,gy:.5,smile:-.4,ang:5})}
+ $('cell').style.display='';$('cap').textContent=''}
+function intro(k){
+ load(k);$('kick').textContent=`Part 2: ${call.topic}. Call ${k+1} of ${CALLS.length}`;$('ttl').textContent=call.title;$('ctx').textContent=call.ctx;$('how').hidden=true;$('form').hidden=true;$('other').hidden=true;$('play').textContent='Play';$('play').onclick=film;show(0);frame('wide',true)}
+async function film(){
+ const id=run;try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}
+ show(-1);let first=true;
+ for(const [a,b,text,ms] of call.film){
+  if(first)frame(a,true);else await cutTo(a);first=false;caption(call.topic==='Client Management'?'Client side':'Candidate side',text);lit(1e4);if(b!==a)frame(b,false,.6);
+  if(a==='clock')bell=setInterval(tick,1000);
+  await beat(ms*.5);if(dead_(id))return;mgr.pose({gy:.2,gx:-.5,hr:-4,...(call.style==='fury'?{ang:18,smile:-.9}:{ang:-12,smile:-.6})});extras.forEach((p,i)=>p.pose(i?{hr:6,gx:.9,up:.7}:{ly:20,lx:-20,gy:.8,hr:-5}));
+  if(a!=='clock'){mgr.hand('phone','fist');mgr.pose(EAR)}await beat(ms*.5);if(dead_(id))return}
+ clearInterval(bell);skipping=false;ringing=true;trill();bell=setInterval(trill,1400);$('cap').textContent='';await cutTo('desk');if(dead_(id))return;
+ rec.pose({gx:-.7,gy:.8,up:.8,smile:-.2,hr:-3,rx:60});$('ringer').textContent=(call.topic==='Client Management'?'The client':'The candidate')+' is calling you';show(1);frame('desk',false)}
+async function answered(){
+ const id=run,A=ACT[call.style];clearInterval(bell);ringing=false;$('cell').style.display='none';show(-1);
+ rec.hand('phone','fist');rec.pose({...EAR,gx:.2,gy:0,up:.5,smile:.35,hr:-4});frame('rec');await say(rec,call.hello);if(dead_(id))return;
+ mgr.hand('phone','open');mgr.pose({...face(),...EAR},300);mood(call.style==='fury'?'angry':'');await cutTo('mgr');await say(mgr,call.open[0],A.open);if(dead_(id))return;
+ rec.pose({up:1,eye:1.25,smile:-.5,sweat:1,hr:5,lean:-4,hy:-4,gx:0},300);await cutTo('recIn');await beat(1000);if(dead_(id))return;
+ await cutTo('mgrLow');frame('mgr',false,.8);await say(mgr,call.open[1],A.open2);if(dead_(id))return;
+ turn(0,false)}
+// The caller asks question k. After a good reply they are still firm, but calmer.
+async function turn(k,good){
+ const id=run;step=k;mgr.jab=0;
+ if(call.style==='worry'){mgr.loud=.7;mgr.hand('phone','open');mgr.pose({...WORRY,...(good||!k?{}:{ang:10,up:0,smile:-.8}),lean:2,hy:2,rx:90,ry:0},130)}
+ else if(good){mgr.loud=.75;mgr.hand('phone','open');mgr.pose({ang:12,up:0,eye:.95,smile:-.4,lean:1,hy:0,hr:-3,rx:140,ry:-20},130)}
+ else{mgr.loud=1;mgr.pose({lean:7,hy:10,ang:23,rx:86,ry:96},150)}
+ frame('mgrIn',false,1.1);await say(mgr,call.qs[k].q,[[.35,good?()=>mgr.pose({hr:3,rx:110,ry:-40}):ACT[call.style].ask]]);if(dead_(id))return;
+ mgr.jab=0;skipping=false;ask()}
+function ask(){
+ const id=run,Q=call.qs[step];$('step').textContent=`Reply ${step+1} of ${call.qs.length}`;$('ask').textContent=Q.q;
+ $('opts').innerHTML=Q.o.map((o,i)=>`<button data-i="${i}"><b>${'ABCD'[i]}</b><span>${o[0]}</span></button>`).join('');
+ clearInterval(clock);mood('');$('cap').textContent='';rec.pose({up:.6,ang:-6,eye:1.05,smile:-.35,gx:.7,gy:-.7,hr:-6,lean:0,hy:0,sweat:1,rx:16,ry:-58});rec.hand('phone','fist');show(2);frame('rec',true);
+ const end=Date.now()+TIME*1000;let was=TIME;
+ const draw=()=>{const s=Math.max(0,(end-Date.now())/1000);$('time').firstElementChild.style.width=s/TIME*100+'%';$('time').className=s<10?'low':'';if(Math.ceil(s)<was){was=Math.ceil(s);if(s<10)tick()}if(s<=0)choose(-1)};
+ clock=setInterval(draw,200);draw()}
+async function choose(i){
+ clearInterval(clock);const id=++run,Q=call.qs[step],o=Q.o[i],ok=i===Q.right,fury=call.style==='fury';marks[step]=i;skipping=false;show(-1);
+ if(o){rec.pose({gx:.2,gy:0,hr:-2,up:.45,ang:-5,smile:0,rx:120,ry:-30,sweat:.6});rec.hand('phone','open');frame('rec',false,4);await say(rec,o[0],[[.5,()=>rec.pose({rx:60,ry:-20,hr:3})]]);if(dead_(id))return}
+ mgr.jab=0;mgr.hand('phone','fist');mgr.pose({...EAR,ang:fury?(ok?14:22):(ok?-8:8),up:fury?0:.2,smile:-.6,eye:.9,lean:0,hy:0,hr:0,rx:70,ry:92,tn:.6,gx:.3,gy:0});mood(ok?'':heat());await cutTo('mgr');await beat(500);if(dead_(id))return;
+ const back=ok?Q.good:o?o[1]:Q.late;
+ if(back){mgr.loud=ok?.65:fury?1.1:.9;if(!ok)mgr.pose(fury?{...FURY,...EAR,ang:25,smile:-1}:{...WORRY,...EAR,ang:15,up:0,smile:-.9},300);mgr.hand('phone','open');
+  await say(mgr,back,ok?[[0,()=>mgr.pose({rx:110,ry:0,hr:-3})]]:ACT[call.style].bad);if(dead_(id))return;await beat(400)}
+ if(dead_(id))return;if(step<call.qs.length-1)return turn(step+1,ok);
+ finish()}
+async function finish(){
+ const id=run,n=marks.filter((m,k)=>m===call.qs[k].right).length,[line,head]=call.ends[Math.max(0,n-1)],fury=call.style==='fury';mgr.jab=0;if(!PREVIEW||ci===res.length){res[ci]=marks;if(!PREVIEW)keep()}
+ if(n===3){mood('calm');mgr.loud=.6;mgr.hand('phone','open');
+  await say(mgr,line,[[0,()=>{mgr.pose({ang:-3,up:.4,smile:.35,eye:1,lean:0,hr:-3,rx:120,ry:-6});mgr.nod=.5}],[.5,()=>mgr.pose({hr:3,rx:140,ry:-30})]]);if(dead_(id))return;
+  mgr.nod=0;rec.pose({smile:1,up:.5,ang:0,eye:.9,sweat:0,hr:-5,lean:0,rx:90,ry:92,gx:0,gy:0});rec.hand('phone','fist');ding();await cutTo('rec');await beat(700)}
+ else if(n===2){mood('');mgr.loud=.75;mgr.hand('phone',fury?'point':'open');
+  await say(mgr,line,[[0,()=>mgr.pose(fury?{ang:15,up:0,smile:-.6,eye:.85,lean:3,hr:-2,rx:140,ry:-70}:{ang:-4,up:.1,smile:-.45,eye:.8,lean:0,hr:-5,rx:110,ry:-10})],[.6,()=>mgr.pose({hr:4,lean:fury?5:1})]]);if(dead_(id))return;
+  tone(425,0,.25,.08);rec.pose({smile:-.15,up:.5,ang:-6,eye:.95,sweat:.7,hr:4,lean:0,rx:90,ry:92,gx:.5,gy:.2});rec.hand('phone','fist');await cutTo('rec');await beat(700)}
+ else{mood(heat());mgr.loud=fury?1.1:.8;mgr.hand('phone','open');await say(mgr,line,fury?[[0,out],[.35,point],[.75,slam]]:[[0,temple],[.6,out]]);if(dead_(id))return;await beat(500);
+  dead();mood('');rec.pose({lx:-80,ly:20,hr:9,hy:12,lean:3,up:.4,ang:-14,eye:.6,smile:-1,gy:.9,gx:0,sweat:1,rx:60,ry:92},60);rec.hand('phone','fist');await cutTo('rec');await beat(1100)}
+ if(dead_(id))return;
+ $('verdict').textContent=head;$('score').textContent=`${n===3?1:0} / 1`;$('got').textContent=`${n} of 3 replies right.`+(n===3?'':' A call needs all three to earn its point.');
+ $('review').innerHTML=call.qs.map((Q,k)=>{const m=marks[k],ok=m===Q.right;return `<div class="ans${ok?' ok':''}"><b>${k+1}. ${ok?'Right reply':m<0?'No reply in time':'Not the best reply'}</b><p>${call.topic==='Client Management'?'Client':'Candidate'}: ${Q.q}</p>${m>=0?`<p>You: ${Q.o[m][0]}</p>`:''}${ok?'':`<p><b>Better:</b> ${Q.o[Q.right][0]}</p>`}<p>${Q.why}</p></div>`}).join('');
+ const lastOne=ci===CALLS.length-1;$('next').textContent=PREVIEW?'Back to all calls':lastOne?'See my result':'Next call';$('next').onclick=()=>PREVIEW?home():lastOne?total():intro(ci+1);
+ show(3);$('panel').scrollTop=0}
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.i)};
+$('call').onclick=answered;$('retry').onclick=total;$('go2').onclick=()=>intro(st.c.length);$('other').onclick=$('restart').onclick=newPerson;
+for(const i of ['name','emp'])$(i).onkeydown=e=>{if(e.key==='Enter')begin()};
+$('skip').onclick=()=>{skipping=true;cut&&cut()};
+addEventListener('resize',region);
+try{const a=JSON.parse(localStorage.getItem(KEY)||'null');if(a&&a.id&&Array.isArray(a.w)&&Array.isArray(a.c)){st=a;res=a.c}}catch(e){}
+if(st&&st.sent){load(3);total()}else home();requestAnimationFrame(loop);
+}</script></body></html>
